@@ -22,6 +22,8 @@ abstract class CatalogRepository {
   });
 
   Future<ReportModel?> fetchPublishedItemById(String reportId);
+
+  Future<List<ReportModel>> fetchMyOpenLostReports(String userId);
 }
 
 /// Implementasi nyata Katalog Temuan memakai tabel `reports` di Supabase.
@@ -120,6 +122,40 @@ class SupabaseCatalogRepository implements CatalogRepository {
     } catch (_) {
       throw const CatalogFailure(
         'Koneksi ke server gagal saat memuat detail barang.',
+      );
+    }
+  }
+
+  @override
+  Future<List<ReportModel>> fetchMyOpenLostReports(String userId) async {
+    if (!SupabaseService.isInitialized) {
+      throw const CatalogFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=...',
+      );
+    }
+
+    final client = SupabaseService.client;
+    try {
+      final raw = await client
+          .from('reports')
+          .select()
+          .eq('user_id', userId)
+          .eq('type', 'lost')
+          .eq('status', 'open')
+          .order('created_at', ascending: false);
+
+      return (raw as List<dynamic>)
+          .map((row) => ReportModel.fromJson(row as Map<String, dynamic>))
+          .where((report) => report.isLost && report.status == 'open')
+          .toList();
+    } on PostgrestException {
+      throw const CatalogFailure(
+        'Gagal memuat laporan kehilangan Anda. Silakan coba lagi.',
+      );
+    } catch (_) {
+      throw const CatalogFailure(
+        'Koneksi ke server gagal saat memuat laporan kehilangan.',
       );
     }
   }

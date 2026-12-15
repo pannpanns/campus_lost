@@ -130,6 +130,22 @@ class FakeCatalogRepository implements CatalogRepository {
     }
     return null;
   }
+
+  @override
+  Future<List<ReportModel>> fetchMyOpenLostReports(String userId) async {
+    if (completer != null) {
+      final items = await completer!.future;
+      return items
+          .where((item) => item.userId == userId && item.isLost && item.status == 'open')
+          .toList();
+    }
+    if (shouldFail) {
+      throw const CatalogFailure('Gagal memuat laporan kehilangan dari server.');
+    }
+    return _items
+        .where((item) => item.userId == userId && item.isLost && item.status == 'open')
+        .toList();
+  }
 }
 
 Widget _wrapCatalogScreen({

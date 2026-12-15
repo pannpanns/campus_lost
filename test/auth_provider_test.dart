@@ -21,6 +21,10 @@ class _StubCatalogRepository implements CatalogRepository {
 
   @override
   Future<ReportModel?> fetchPublishedItemById(String reportId) async => null;
+
+  @override
+  Future<List<ReportModel>> fetchMyOpenLostReports(String userId) async =>
+      <ReportModel>[];
 }
 
 class _StubReceiveItemsRepository implements ReceiveItemsRepository {
