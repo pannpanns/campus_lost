@@ -1,5 +1,6 @@
 import 'package:campus_lost/app.dart';
 import 'package:campus_lost/core/models/user_profile.dart';
+import 'package:campus_lost/features/admin_ops/repositories/handover_repository.dart';
 import 'package:campus_lost/features/auth_activity/providers/auth_provider.dart';
 import 'package:campus_lost/features/auth_activity/repositories/activity_repository.dart';
 import 'package:campus_lost/features/auth_activity/repositories/auth_repository.dart';
@@ -200,6 +201,7 @@ void main() {
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          handoverRepository: PreviewHandoverRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -222,6 +224,7 @@ void main() {
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          handoverRepository: PreviewHandoverRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -236,7 +239,7 @@ void main() {
       expect(find.text('Petugas pos'), findsOneWidget);
       expect(find.text('Area Operasional Petugas Pos'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Keluar'));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded).first);
       await tester.pumpAndSettle();
 
       expect(find.text('Selamat datang!'), findsOneWidget);
@@ -249,6 +252,7 @@ void main() {
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          handoverRepository: PreviewHandoverRepository(),
         ),
       );
       await tester.pumpAndSettle();

@@ -98,7 +98,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
   * **PIC:** I Putu Anggara Rega Daffiary (`2415051020`)
   * **Target:** `review_claims_screen.dart` + method review klaim di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan perbandingan jawaban awal + bukti susulan + foto bukti privat (*signed URL* dari `private-evidence`) vs ciri rahasia penemu; admin dapat memanggil RPC `approve_claim_exclusively` (menghasilkan `pickup_code` & menolak klaim lain), meminta bukti tambahan **maks. 1 kali** lewat RPC `request_more_claim_proof`, atau menolak dengan alasan.
-- [ ] **T15 — Layar 15: Serah Terima (Admin)**
+- [x] **T15 — Layar 15: Serah Terima (Admin)**
   * **PIC:** Putu Evan Jagadish Satriana (`2415051069`)
   * **Target:** `handover_screen.dart` + method serah terima di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Mencari klaim `approved` berdasarkan `pickup_code`, verifikasi nama & NIM penerima, memanggil RPC `complete_handover` satu kali; status berubah atomik ke `completed`/`handed_over` (serta `resolved` pada `lost_report_id` bila tertaut), riwayat tercatat, dan barang hilang dari katalog.

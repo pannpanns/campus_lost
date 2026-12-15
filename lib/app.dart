@@ -6,8 +6,13 @@ import 'core/models/user_profile.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/empty_state_view.dart';
 import 'core/widgets/loading_view.dart';
+import 'core/widgets/orbit_admin_nav.dart';
+import 'core/widgets/orbit_staff_header.dart';
 import 'core/widgets/orbit_student_nav.dart';
 import 'core/widgets/status_badge.dart';
+import 'features/admin_ops/providers/handover_provider.dart';
+import 'features/admin_ops/repositories/handover_repository.dart';
+import 'features/admin_ops/screens/handover_screen.dart';
 import 'features/auth_activity/providers/activity_provider.dart';
 import 'features/auth_activity/providers/auth_provider.dart';
 import 'features/auth_activity/repositories/activity_repository.dart';
@@ -20,16 +25,19 @@ class CampusLostApp extends StatelessWidget {
     super.key,
     this.authRepository,
     this.activityRepository,
+    this.handoverRepository,
   });
 
   /// Opsional untuk menyuntikkan Fake Repository saat pengujian otomatis.
   final AuthRepository? authRepository;
   final ActivityRepository? activityRepository;
+  final HandoverRepository? handoverRepository;
 
   @override
   Widget build(BuildContext context) {
     final authRepo = authRepository ?? const SupabaseAuthRepository();
     final actRepo = activityRepository ?? const SupabaseActivityRepository();
+    final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
 
     return MultiProvider(
       providers: <ChangeNotifierProvider<dynamic>>[
@@ -38,6 +46,9 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ActivityProvider>(
           create: (_) => ActivityProvider(repository: actRepo),
+        ),
+        ChangeNotifierProvider<HandoverProvider>(
+          create: (_) => HandoverProvider(repository: handRepo),
         ),
       ],
       child: MaterialApp(
@@ -201,84 +212,102 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
   }
 }
 
-/// Shell sementara untuk peran `admin` (header navy Orbit 02 siap untuk Layar 13, 14, dan 15).
-class AdminRoleShell extends StatelessWidget {
-  const AdminRoleShell({super.key, required this.profile});
+/// Shell utama peran `admin` dengan OrbitAdminNav (Penerimaan 13, Klaim 14, Serah Terima 15).
+class AdminRoleShell extends StatefulWidget {
+  const AdminRoleShell({
+    super.key,
+    required this.profile,
+    this.initialIndex = 0,
+    this.isPreviewMode = false,
+    this.onExitPreview,
+  });
 
   final UserProfile profile;
+  final int initialIndex;
+  final bool isPreviewMode;
+  final VoidCallback? onExitPreview;
+
+  @override
+  State<AdminRoleShell> createState() => _AdminRoleShellState();
+}
+
+class _AdminRoleShellState extends State<AdminRoleShell> {
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+  }
+
+  VoidCallback _logoutAction(BuildContext context) {
+    return widget.isPreviewMode
+        ? (widget.onExitPreview ?? () {})
+        : () => context.read<AuthProvider>().logout();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final authProvider = context.watch<AuthProvider>();
+    final logoutCallback = _logoutAction(context);
 
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
-          children: <Widget>[
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppTheme.navy,
-                borderRadius: BorderRadius.circular(26),
-              ),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        const Row(
-                          children: <Widget>[
-                            Icon(
-                              Icons.shield_outlined,
-                              size: 16,
-                              color: AppTheme.gold,
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              'Petugas pos',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFFD6DEFA),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          profile.fullName,
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  SizedBox(
-                    width: 42,
-                    height: 42,
-                    child: IconButton.filled(
-                      tooltip: 'Keluar',
-                      style: IconButton.styleFrom(
-                        backgroundColor: AppTheme.primary,
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: authProvider.isLoading
-                          ? null
-                          : () => context.read<AuthProvider>().logout(),
-                      icon: const Icon(Icons.logout_rounded, size: 20),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Card(
+      backgroundColor: AppTheme.background,
+      extendBody: true,
+      body: IndexedStack(
+        index: _currentIndex,
+        children: <Widget>[
+          _buildAdminPlaceholder(
+            title: 'Penerimaan',
+            heading: 'Area Operasional Petugas Pos',
+            description:
+                'Layar 13 (Penerimaan & Moderasi Barang) dikerjakan pada T13. '
+                'Ketuk tab Serah terima di kanan bawah untuk membuka Layar 15.',
+            onLogout: logoutCallback,
+          ),
+          _buildAdminPlaceholder(
+            title: 'Pemeriksaan klaim',
+            heading: 'Antrean Pemeriksaan Klaim',
+            description:
+                'Layar 14 (Pemeriksaan Klaim & Perbandingan Ciri Rahasia) '
+                'dikerjakan pada T14.',
+            onLogout: logoutCallback,
+          ),
+          HandoverScreen(
+            adminProfile: widget.profile,
+            isPreviewMode: widget.isPreviewMode,
+            onLogout: logoutCallback,
+          ),
+        ],
+      ),
+      bottomNavigationBar: OrbitAdminNav(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildAdminPlaceholder({
+    required String title,
+    required String heading,
+    required String description,
+    required VoidCallback onLogout,
+  }) {
+    return SafeArea(
+      bottom: false,
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 96),
+        children: <Widget>[
+          OrbitStaffHeader(
+            title: title,
+            onProfileTap: onLogout,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Column(
@@ -286,9 +315,9 @@ class AdminRoleShell extends StatelessWidget {
                   children: <Widget>[
                     const StatusBadge(status: 'received'),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Area Operasional Petugas Pos',
-                      style: TextStyle(
+                    Text(
+                      heading,
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.ink,
@@ -296,9 +325,7 @@ class AdminRoleShell extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Akun admin (${profile.nim}) berhasil diarahkan ke shell petugas. '
-                      'Tab Penerimaan (13), Klaim (14), dan Serah Terima (15) akan '
-                      'dihubungkan di sini.',
+                      description,
                       style: const TextStyle(
                         fontSize: 13,
                         color: AppTheme.muted,
@@ -308,8 +335,8 @@ class AdminRoleShell extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

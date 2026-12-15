@@ -7,6 +7,8 @@ import '../../../core/models/user_profile.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/orbit_button.dart';
 import '../../../core/widgets/orbit_field.dart';
+import '../../admin_ops/providers/handover_provider.dart';
+import '../../admin_ops/repositories/handover_repository.dart';
 import '../providers/activity_provider.dart';
 import '../providers/auth_provider.dart';
 import '../repositories/activity_repository.dart';
@@ -85,6 +87,31 @@ class _LoginScreenState extends State<LoginScreen> {
               ActivityProvider(repository: PreviewActivityRepository()),
           child: StudentRoleShell(
             profile: previewProfile,
+            initialIndex: 2,
+            isPreviewMode: true,
+            onExitPreview: () => Navigator.of(previewContext).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openAdminOfflinePreview() {
+    const previewAdmin = UserProfile(
+      id: 'preview-admin',
+      nim: '0000000001',
+      fullName: 'Petugas Pos Kampus',
+      facultyMajor: 'Pos Keamanan',
+      role: 'admin',
+    );
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (previewContext) => ChangeNotifierProvider<HandoverProvider>(
+          create: (_) =>
+              HandoverProvider(repository: PreviewHandoverRepository()),
+          child: AdminRoleShell(
+            profile: previewAdmin,
             initialIndex: 2,
             isPreviewMode: true,
             onExitPreview: () => Navigator.of(previewContext).pop(),
@@ -265,7 +292,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
-                if (!AppEnv.isConfigured)
+                if (!AppEnv.isConfigured) ...<Widget>[
                   SizedBox(
                     height: 44,
                     child: TextButton.icon(
@@ -287,6 +314,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
+                  SizedBox(
+                    height: 44,
+                    child: TextButton.icon(
+                      onPressed: authProvider.isLoading
+                          ? null
+                          : _openAdminOfflinePreview,
+                      icon: const Icon(
+                        Icons.shield_outlined,
+                        size: 18,
+                        color: AppTheme.muted,
+                      ),
+                      label: const Text(
+                        'Pratinjau Layar 15 Serah Terima (Offline)',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: AppTheme.muted,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
