@@ -66,7 +66,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 - [x] **T08 — Layar 08: Detail Barang**
   * **Target:** `item_detail_screen.dart`
   * **Kriteria Uji:** Menampilkan foto publik (atau placeholder jika disembunyikan admin), ciri umum, area, tanggal, status di pos, dan tombol **Ajukan Klaim** (nonaktif jika barang milik penemu sendiri); ciri rahasia tidak pernah tampil.
-- [ ] **T09 — Layar 09: Kandidat untuk Laporan Saya**
+- [x] **T09 — Layar 09: Kandidat untuk Laporan Saya**
   * **Target:** `match_provider.dart`, `candidate_matches_screen.dart`
   * **Kriteria Uji:** Memilih 1 laporan kehilangan milik pengguna, menampilkan temuan `published` berkategori sama yang diurutkan berdasarkan prioritas area & selisih tanggal (≤ 3 hari), lengkap dengan label alasan kecocokan pada kartu. *Demo:* siapkan 2 temuan berkategori sama dengan area/tanggal berbeda untuk menunjukkan mengapa kandidat yang lebih sesuai muncul lebih atas.
 

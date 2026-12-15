@@ -23,7 +23,9 @@ import 'features/auth_activity/repositories/auth_repository.dart';
 import 'features/auth_activity/screens/login_screen.dart';
 import 'features/auth_activity/screens/my_activity_screen.dart';
 import 'features/catalog_match/providers/catalog_provider.dart';
+import 'features/catalog_match/providers/match_provider.dart';
 import 'features/catalog_match/repositories/catalog_repository.dart';
+import 'features/catalog_match/screens/candidate_matches_screen.dart';
 import 'features/catalog_match/screens/catalog_screen.dart';
 import 'features/catalog_match/screens/item_detail_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
@@ -76,6 +78,9 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<CatalogProvider>(
           create: (_) => CatalogProvider(repository: catRepo),
+        ),
+        ChangeNotifierProvider<MatchProvider>(
+          create: (_) => MatchProvider(repository: catRepo),
         ),
         ChangeNotifierProvider<HandoverProvider>(
           create: (_) => HandoverProvider(repository: handRepo),
@@ -178,6 +183,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             profile: widget.profile,
             isPreviewMode: widget.isPreviewMode,
             onOpenLocalDrafts: _openLocalDrafts,
+            onOpenCandidates: (item) => _openCandidates(item.report),
             onLogout: widget.isPreviewMode
                 ? widget.onExitPreview
                 : () => context.read<AuthProvider>().logout(),
@@ -191,6 +197,19 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             _currentIndex = index;
           });
         },
+      ),
+    );
+  }
+
+  void _openCandidates(ReportModel lostReport) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CandidateMatchesScreen(
+          userId: widget.profile.id,
+          initialLostReport: lostReport,
+          onSelectCandidate: _openItemDetail,
+          onCreateLostReport: _openReportLost,
+        ),
       ),
     );
   }
