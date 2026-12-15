@@ -69,6 +69,16 @@ class FakeReportRepository implements ReportRepository {
     savedDrafts.add(draft);
     return draft;
   }
+
+  @override
+  Future<ReportModel> submitFoundReport(FoundReportInput input) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<LocalDraftModel> saveFoundDraft(FoundReportInput input) async {
+    throw UnimplementedError();
+  }
 }
 
 class FakeLocationService extends LocationService {
@@ -254,7 +264,9 @@ void main() {
       expect(find.text('Koneksi Gagal'), findsOneWidget);
       expect(find.text('Simpan ke Draf'), findsWidgets);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Simpan ke Draf'));
+      await tester.tap(
+        find.widgetWithText(FilledButton, 'Simpan ke Draf').last,
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Draf Kehilangan Tersimpan'), findsOneWidget);
