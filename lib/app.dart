@@ -30,6 +30,7 @@ import 'features/catalog_match/screens/catalog_screen.dart';
 import 'features/catalog_match/screens/item_detail_screen.dart';
 import 'features/claim_pickup/providers/claim_provider.dart';
 import 'features/claim_pickup/repositories/claim_repository.dart';
+import 'features/claim_pickup/screens/claim_detail_screen.dart';
 import 'features/claim_pickup/screens/submit_claim_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
@@ -193,6 +194,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             isPreviewMode: widget.isPreviewMode,
             onOpenLocalDrafts: _openLocalDrafts,
             onOpenCandidates: (item) => _openCandidates(item.report),
+            onOpenClaimDetail: _openClaimDetail,
             onLogout: widget.isPreviewMode
                 ? widget.onExitPreview
                 : () => context.read<AuthProvider>().logout(),
@@ -257,6 +259,32 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
         ),
       ),
     );
+  }
+
+  Future<void> _openClaimDetail(ActivityClaimItem item) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ClaimDetailScreen(
+          claimId: item.claim.id,
+          claimantId: widget.profile.id,
+          initialDetail: ClaimDetailData(
+            claim: item.claim,
+            itemTitle: item.itemTitle,
+            itemCategory: item.itemCategory,
+            itemAreaName: '-',
+            itemPublicPhotoUrl: item.itemPhotoUrl,
+          ),
+          onViewActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+        ),
+      ),
+    );
+    if (mounted) {
+      context.read<ActivityProvider>().loadActivities(widget.profile.id);
+    }
   }
 
   void _openReportLost() {

@@ -41,7 +41,45 @@ class SubmitClaimInput {
   final String? localPhotoPath;
 }
 
-/// Kontrak abstrak repositori klaim mahasiswa (T10+) agar mudah diuji dengan Fake Repository.
+/// Payload input bukti susulan (Layar 11) saat status klaim `need_more_proof`.
+class AdditionalProofInput {
+  const AdditionalProofInput({
+    required this.claimId,
+    required this.claimantId,
+    this.additionalNote,
+    this.localPhotoPath,
+  });
+
+  final String claimId;
+  final String claimantId;
+  final String? additionalNote;
+  final String? localPhotoPath;
+}
+
+/// Data lengkap Detail Klaim (Layar 11) termasuk info barang temuan dan signed URL foto privat.
+class ClaimDetailData {
+  const ClaimDetailData({
+    required this.claim,
+    required this.itemTitle,
+    required this.itemCategory,
+    required this.itemAreaName,
+    this.itemEventDate,
+    this.itemPublicPhotoUrl,
+    this.initialProofSignedUrl,
+    this.additionalProofSignedUrl,
+  });
+
+  final ClaimModel claim;
+  final String itemTitle;
+  final String itemCategory;
+  final String itemAreaName;
+  final DateTime? itemEventDate;
+  final String? itemPublicPhotoUrl;
+  final String? initialProofSignedUrl;
+  final String? additionalProofSignedUrl;
+}
+
+/// Kontrak abstrak repositori klaim mahasiswa (T10–T12) agar mudah diuji dengan Fake Repository.
 abstract class ClaimRepository {
   /// Mengecek apakah mahasiswa sudah pernah mengajukan klaim pada barang temuan ini.
   Future<ClaimModel?> fetchExistingClaimForItem({
@@ -56,6 +94,13 @@ abstract class ClaimRepository {
   /// Mengunggah foto bukti opsional ke bucket privat `private-evidence/claims/<claimant_id>/`
   /// lalu menyimpan baris klaim baru ke tabel `claims`.
   Future<ClaimModel> submitClaim(SubmitClaimInput input);
+
+  /// Mengambil detail satu klaim lengkap dengan ringkasan barang temuan dan signed URL bukti privat.
+  Future<ClaimDetailData?> fetchClaimDetail(String claimId);
+
+  /// Mengunggah foto bukti susulan (opsional) ke bucket privat lalu memanggil RPC atomik
+  /// `submit_additional_claim_proof` tanpa mengubah bukti/jawaban awal.
+  Future<ClaimDetailData> submitAdditionalProof(AdditionalProofInput input);
 }
 
 /// Implementasi nyata repositori klaim menggunakan Supabase Database & Private Storage.
@@ -234,6 +279,183 @@ class SupabaseClaimRepository implements ClaimRepository {
       throw const ClaimFailure(
         'Terjadi kendala saat mengirim klaim. Silakan coba lagi.',
       );
+    }
+  }
+
+  @override
+  Future<ClaimDetailData?> fetchClaimDetail(String claimId) async {
+    if (!SupabaseService.isInitialized) {
+      throw const ClaimFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=....',
+      );
+    }
+
+    final client = SupabaseService.client;
+    try {
+      final row = await client
+          .from('claims')
+          .select(
+            '*, found_report:reports!claims_found_report_id_fkey('
+            'title, category, area_name, event_date, public_photo_url)',
+          )
+          .eq('id', claimId.trim())
+          .maybeSingle();
+
+      if (row == null) {
+        return null;
+      }
+
+      final claim = ClaimModel.fromJson(row);
+      final foundReport = row['found_report'] as Map<String, dynamic>?;
+
+      final initialSignedUrl = await _resolvePrivateSignedUrl(
+        client,
+        claim.proofPhotoUrl,
+      );
+      final additionalSignedUrl = await _resolvePrivateSignedUrl(
+        client,
+        claim.additionalProofPhotoUrl,
+      );
+
+      final eventDateRaw = foundReport?['event_date'] as String?;
+
+      return ClaimDetailData(
+        claim: claim,
+        itemTitle: (foundReport?['title'] as String?) ?? 'Barang Temuan',
+        itemCategory: (foundReport?['category'] as String?) ?? 'Lainnya',
+        itemAreaName: (foundReport?['area_name'] as String?) ?? '-',
+        itemEventDate:
+            eventDateRaw != null ? DateTime.tryParse(eventDateRaw) : null,
+        itemPublicPhotoUrl: foundReport?['public_photo_url'] as String?,
+        initialProofSignedUrl: initialSignedUrl,
+        additionalProofSignedUrl: additionalSignedUrl,
+      );
+    } on PostgrestException catch (e) {
+      throw ClaimFailure('Gagal memuat detail klaim: ${e.message}');
+    } on SocketException {
+      throw const ClaimFailure(
+        'Tidak ada koneksi internet. Periksa jaringanmu lalu coba lagi.',
+      );
+    } on TimeoutException {
+      throw const ClaimFailure(
+        'Koneksi ke server habis waktu. Silakan coba lagi.',
+      );
+    } catch (_) {
+      throw const ClaimFailure(
+        'Gagal memuat detail klaim. Silakan coba lagi.',
+      );
+    }
+  }
+
+  @override
+  Future<ClaimDetailData> submitAdditionalProof(
+    AdditionalProofInput input,
+  ) async {
+    if (!SupabaseService.isInitialized) {
+      throw const ClaimFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=....',
+      );
+    }
+
+    final client = SupabaseService.client;
+    final trimmedClaimId = input.claimId.trim();
+    final trimmedClaimantId = input.claimantId.trim();
+    final trimmedNote = input.additionalNote?.trim();
+    final effectiveNote =
+        (trimmedNote != null && trimmedNote.isNotEmpty) ? trimmedNote : null;
+    final localPhotoPath = input.localPhotoPath?.trim();
+
+    if (effectiveNote == null &&
+        (localPhotoPath == null || localPhotoPath.isEmpty)) {
+      throw const ClaimFailure(
+        'Isi catatan tambahan atau unggah foto bukti susulan.',
+      );
+    }
+
+    try {
+      String? additionalStoragePath;
+      if (localPhotoPath != null && localPhotoPath.isNotEmpty) {
+        final photoFile = File(localPhotoPath);
+        if (!photoFile.existsSync()) {
+          throw const ClaimFailure(
+            'File foto bukti susulan tidak ditemukan. Silakan pilih ulang foto.',
+          );
+        }
+
+        final ext = p.extension(photoFile.path).isNotEmpty
+            ? p.extension(photoFile.path)
+            : '.jpg';
+        final storagePath =
+            'claims/$trimmedClaimantId/additional_${_uuid.v4()}$ext';
+        await client.storage
+            .from(CampusConstants.privateEvidenceBucket)
+            .upload(
+              storagePath,
+              photoFile,
+              fileOptions: const FileOptions(upsert: false),
+            );
+        additionalStoragePath = storagePath;
+      }
+
+      // Wajib lewat RPC atomik agar bukti awal (claimed_clue & proof_photo_url) tidak pernah diubah.
+      await client.rpc(
+        'submit_additional_claim_proof',
+        params: <String, dynamic>{
+          'p_claim_id': trimmedClaimId,
+          'p_additional_note': effectiveNote,
+          'p_additional_proof_photo_url': additionalStoragePath,
+        },
+      );
+
+      final refreshed = await fetchClaimDetail(trimmedClaimId);
+      if (refreshed == null) {
+        throw const ClaimFailure(
+          'Bukti tambahan berhasil dikirim, tetapi gagal memuat ulang detail klaim.',
+        );
+      }
+      return refreshed;
+    } on ClaimFailure {
+      rethrow;
+    } on PostgrestException catch (e) {
+      throw ClaimFailure('Gagal mengirim bukti tambahan: ${e.message}');
+    } on StorageException catch (e) {
+      throw ClaimFailure(
+        'Gagal mengunggah foto bukti susulan ke penyimpanan privat: ${e.message}',
+      );
+    } on SocketException {
+      throw const ClaimFailure(
+        'Tidak ada koneksi internet. Sambungkan jaringan lalu coba kirim ulang.',
+      );
+    } on TimeoutException {
+      throw const ClaimFailure(
+        'Koneksi ke server habis waktu. Silakan coba kirim ulang.',
+      );
+    } catch (_) {
+      throw const ClaimFailure(
+        'Terjadi kendala saat mengirim bukti tambahan. Silakan coba lagi.',
+      );
+    }
+  }
+
+  Future<String?> _resolvePrivateSignedUrl(
+    SupabaseClient client,
+    String? storagePath,
+  ) async {
+    final trimmed = storagePath?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      return null;
+    }
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    try {
+      return await client.storage
+          .from(CampusConstants.privateEvidenceBucket)
+          .createSignedUrl(trimmed, 3600);
+    } catch (_) {
+      return null;
     }
   }
 }

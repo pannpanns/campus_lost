@@ -78,7 +78,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 - [x] **T10 — Layar 10: Ajukan Klaim**
   * **Target:** `claim_repository.dart`, `claim_provider.dart`, `submit_claim_screen.dart`
   * **Kriteria Uji:** Mengisi ciri khusus, opsional menautkan `lost_report_id` (hanya menawarkan laporan kehilangan `open` milik pengaju sendiri — diverifikasi RLS), opsional unggah bukti foto ke `private-evidence/claims/<claimant_id>/`; menolak spasi kosong; memblokir klaim ganda pada barang yang sama.
-- [ ] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**
+- [x] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**
   * **Target:** `claim_detail_screen.dart`, panggil RPC `submit_additional_claim_proof`
   * **Kriteria Uji:** Menampilkan jawaban/bukti awal (read-only), status klaim, & catatan/alasan admin; jika status `need_more_proof`, pengguna hanya dapat **menambahkan** catatan/foto bukti susulan lewat RPC `submit_additional_claim_proof` tanpa mengubah bukti awal lalu status kembali `pending`; jika `rejected` tetap menampilkan alasan admin dan tanpa tombol klaim ulang.
 - [ ] **T12 — Layar 12: Pengambilan Saya**

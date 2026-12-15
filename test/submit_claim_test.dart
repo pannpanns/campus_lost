@@ -76,6 +76,16 @@ class FakeClaimRepository implements ClaimRepository {
     existingClaim = created;
     return created;
   }
+
+  @override
+  Future<ClaimDetailData?> fetchClaimDetail(String claimId) async => null;
+
+  @override
+  Future<ClaimDetailData> submitAdditionalProof(
+    AdditionalProofInput input,
+  ) async {
+    throw const ClaimFailure('Tidak digunakan pada pengujian T10.');
+  }
 }
 
 ReportModel _sampleFoundItem({

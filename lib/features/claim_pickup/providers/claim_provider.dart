@@ -19,6 +19,14 @@ class ClaimProvider extends ChangeNotifier {
   String? _submitError;
   ClaimModel? _submittedClaim;
 
+  // State T11 — Detail & Tindak Lanjut Klaim
+  bool _isLoadingDetail = false;
+  String? _detailError;
+  ClaimDetailData? _selectedClaimDetail;
+  bool _isSubmittingAdditionalProof = false;
+  String? _additionalProofError;
+  bool _additionalProofSubmitted = false;
+
   bool get isLoadingForm => _isLoadingForm;
   String? get formLoadError => _formLoadError;
   List<ReportModel> get myOpenLostReports =>
@@ -29,6 +37,13 @@ class ClaimProvider extends ChangeNotifier {
   bool get isSubmitting => _isSubmitting;
   String? get submitError => _submitError;
   ClaimModel? get submittedClaim => _submittedClaim;
+
+  bool get isLoadingDetail => _isLoadingDetail;
+  String? get detailError => _detailError;
+  ClaimDetailData? get selectedClaimDetail => _selectedClaimDetail;
+  bool get isSubmittingAdditionalProof => _isSubmittingAdditionalProof;
+  String? get additionalProofError => _additionalProofError;
+  bool get additionalProofSubmitted => _additionalProofSubmitted;
 
   /// Validasi input ciri khusus barang (wajib `.trim()`, menolak kosong/spasi & < 3 karakter).
   String? validateClaimedClue(String? value) {
@@ -171,6 +186,115 @@ class ClaimProvider extends ChangeNotifier {
   void clearSubmitError() {
     if (_submitError != null) {
       _submitError = null;
+      notifyListeners();
+    }
+  }
+
+  /// Validasi input catatan tambahan pada Layar 11 (`.trim()`).
+  /// Catatan opsional bila pengguna melampirkan foto, namun wajib jika tanpa foto.
+  String? validateAdditionalNote(String? value, {required bool hasPhoto}) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      if (hasPhoto) {
+        return null;
+      }
+      return 'Isi catatan tambahan atau lampirkan foto bukti susulan.';
+    }
+    if (trimmed.length < 3) {
+      return 'Tuliskan catatan tambahan minimal 3 karakter.';
+    }
+    return null;
+  }
+
+  /// Memuat detail satu klaim untuk Layar 11 (Detail & Tindak Lanjut Klaim).
+  Future<void> loadClaimDetail(
+    String claimId, {
+    ClaimDetailData? initialDetail,
+  }) async {
+    _isLoadingDetail = true;
+    _detailError = null;
+    _additionalProofError = null;
+    _additionalProofSubmitted = false;
+    _selectedClaimDetail = initialDetail;
+    notifyListeners();
+
+    try {
+      final fetched = await repository.fetchClaimDetail(claimId);
+      _selectedClaimDetail = fetched;
+    } on ClaimFailure catch (e) {
+      _detailError = e.message;
+    } catch (_) {
+      _detailError = 'Gagal memuat detail klaim. Silakan coba lagi.';
+    } finally {
+      _isLoadingDetail = false;
+      notifyListeners();
+    }
+  }
+
+  /// Mengirim bukti tambahan maksimal 1x lewat RPC `submit_additional_claim_proof`
+  /// tanpa mengubah bukti awal, lalu status klaim kembali `pending`.
+  Future<ClaimDetailData?> submitAdditionalProof({
+    required String claimantId,
+    String? additionalNote,
+    String? localPhotoPath,
+  }) async {
+    final current = _selectedClaimDetail;
+    if (current == null) {
+      _additionalProofError = 'Data klaim belum tersedia.';
+      notifyListeners();
+      return null;
+    }
+
+    if (!current.claim.canSubmitAdditionalProof) {
+      _additionalProofError =
+          'Bukti tambahan hanya dapat dikirim 1 kali saat status klaim Perlu Bukti.';
+      notifyListeners();
+      return null;
+    }
+
+    final trimmedPhoto = localPhotoPath?.trim() ?? '';
+    final hasPhoto = trimmedPhoto.isNotEmpty;
+    final noteError = validateAdditionalNote(additionalNote, hasPhoto: hasPhoto);
+    if (noteError != null) {
+      _additionalProofError = noteError;
+      notifyListeners();
+      return null;
+    }
+
+    final trimmedNote = additionalNote?.trim() ?? '';
+
+    _isSubmittingAdditionalProof = true;
+    _additionalProofError = null;
+    notifyListeners();
+
+    try {
+      final updated = await repository.submitAdditionalProof(
+        AdditionalProofInput(
+          claimId: current.claim.id,
+          claimantId: claimantId.trim(),
+          additionalNote: trimmedNote.isEmpty ? null : trimmedNote,
+          localPhotoPath: hasPhoto ? trimmedPhoto : null,
+        ),
+      );
+      _selectedClaimDetail = updated;
+      _additionalProofSubmitted = true;
+      return updated;
+    } on ClaimFailure catch (e) {
+      _additionalProofError = e.message;
+      return null;
+    } catch (_) {
+      _additionalProofError =
+          'Gagal mengirim bukti tambahan. Silakan coba lagi.';
+      return null;
+    } finally {
+      _isSubmittingAdditionalProof = false;
+      notifyListeners();
+    }
+  }
+
+  void clearAdditionalProofError() {
+    if (_additionalProofError != null) {
+      _additionalProofError = null;
       notifyListeners();
     }
   }
