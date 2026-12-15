@@ -1,11 +1,35 @@
 import 'package:campus_lost/app.dart';
 import 'package:campus_lost/core/models/user_profile.dart';
 import 'package:campus_lost/features/admin_ops/repositories/handover_repository.dart';
+import 'package:campus_lost/features/admin_ops/repositories/receive_items_repository.dart';
 import 'package:campus_lost/features/auth_activity/providers/auth_provider.dart';
 import 'package:campus_lost/features/auth_activity/repositories/activity_repository.dart';
 import 'package:campus_lost/features/auth_activity/repositories/auth_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+class _StubReceiveItemsRepository implements ReceiveItemsRepository {
+  @override
+  Future<List<FoundModerationItem>> fetchModerationQueue() async =>
+      <FoundModerationItem>[];
+
+  @override
+  Future<void> markAsReceived(String reportId) async {}
+
+  @override
+  Future<void> publishItem({
+    required FoundModerationItem item,
+    required String publicDescription,
+    required bool showPhotoInCatalog,
+    String? replacementLocalPhotoPath,
+  }) async {}
+
+  @override
+  Future<void> rejectItem({
+    required String reportId,
+    required String reason,
+  }) async {}
+}
 
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({this.initialUser});
@@ -202,6 +226,7 @@ void main() {
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
           handoverRepository: PreviewHandoverRepository(),
+          receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -225,6 +250,7 @@ void main() {
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
           handoverRepository: PreviewHandoverRepository(),
+          receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -236,10 +262,12 @@ void main() {
       await tester.tap(find.text('Masuk'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Petugas pos'), findsOneWidget);
-      expect(find.text('Area Operasional Petugas Pos'), findsOneWidget);
+      expect(find.text('Petugas pos'), findsWidgets);
+      expect(find.text('Penerimaan'), findsWidgets);
 
       await tester.tap(find.byIcon(Icons.person_outline_rounded).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keluar akun'));
       await tester.pumpAndSettle();
 
       expect(find.text('Selamat datang!'), findsOneWidget);
@@ -253,6 +281,7 @@ void main() {
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
           handoverRepository: PreviewHandoverRepository(),
+          receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
       );
       await tester.pumpAndSettle();

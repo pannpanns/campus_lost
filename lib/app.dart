@@ -4,21 +4,30 @@ import 'package:provider/provider.dart';
 import 'core/constants/campus_constants.dart';
 import 'core/models/user_profile.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/empty_state_view.dart';
 import 'core/widgets/loading_view.dart';
 import 'core/widgets/orbit_admin_nav.dart';
 import 'core/widgets/orbit_staff_header.dart';
 import 'core/widgets/orbit_student_nav.dart';
 import 'core/widgets/status_badge.dart';
 import 'features/admin_ops/providers/handover_provider.dart';
+import 'features/admin_ops/providers/receive_items_provider.dart';
 import 'features/admin_ops/repositories/handover_repository.dart';
+import 'features/admin_ops/repositories/receive_items_repository.dart';
 import 'features/admin_ops/screens/handover_screen.dart';
+import 'features/admin_ops/screens/receive_items_screen.dart';
 import 'features/auth_activity/providers/activity_provider.dart';
 import 'features/auth_activity/providers/auth_provider.dart';
 import 'features/auth_activity/repositories/activity_repository.dart';
 import 'features/auth_activity/repositories/auth_repository.dart';
 import 'features/auth_activity/screens/login_screen.dart';
 import 'features/auth_activity/screens/my_activity_screen.dart';
+import 'features/report_draft/providers/draft_provider.dart';
+import 'features/report_draft/providers/report_provider.dart';
+import 'features/report_draft/repositories/draft_repository.dart';
+import 'features/report_draft/repositories/report_repository.dart';
+import 'features/report_draft/screens/local_drafts_screen.dart';
+import 'features/report_draft/screens/report_found_screen.dart';
+import 'features/report_draft/screens/report_lost_screen.dart';
 
 class CampusLostApp extends StatelessWidget {
   const CampusLostApp({
@@ -26,18 +35,28 @@ class CampusLostApp extends StatelessWidget {
     this.authRepository,
     this.activityRepository,
     this.handoverRepository,
+    this.receiveItemsRepository,
+    this.reportRepository,
+    this.draftRepository,
   });
 
   /// Opsional untuk menyuntikkan Fake Repository saat pengujian otomatis.
   final AuthRepository? authRepository;
   final ActivityRepository? activityRepository;
   final HandoverRepository? handoverRepository;
+  final ReceiveItemsRepository? receiveItemsRepository;
+  final ReportRepository? reportRepository;
+  final DraftRepository? draftRepository;
 
   @override
   Widget build(BuildContext context) {
     final authRepo = authRepository ?? const SupabaseAuthRepository();
     final actRepo = activityRepository ?? const SupabaseActivityRepository();
     final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
+    final receiveRepo =
+        receiveItemsRepository ?? const SupabaseReceiveItemsRepository();
+    final repRepo = reportRepository ?? const SupabaseReportRepository();
+    final drRepo = draftRepository ?? const SupabaseDraftRepository();
 
     return MultiProvider(
       providers: <ChangeNotifierProvider<dynamic>>[
@@ -49,6 +68,15 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<HandoverProvider>(
           create: (_) => HandoverProvider(repository: handRepo),
+        ),
+        ChangeNotifierProvider<ReceiveItemsProvider>(
+          create: (_) => ReceiveItemsProvider(repository: receiveRepo),
+        ),
+        ChangeNotifierProvider<ReportProvider>(
+          create: (_) => ReportProvider(repository: repRepo),
+        ),
+        ChangeNotifierProvider<DraftProvider>(
+          create: (_) => DraftProvider(repository: drRepo),
         ),
       ],
       child: MaterialApp(
@@ -129,6 +157,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
           MyActivityScreen(
             profile: widget.profile,
             isPreviewMode: widget.isPreviewMode,
+            onOpenLocalDrafts: _openLocalDrafts,
             onLogout: widget.isPreviewMode
                 ? widget.onExitPreview
                 : () => context.read<AuthProvider>().logout(),
@@ -199,14 +228,126 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
     );
   }
 
+  Future<void> _openLocalDrafts() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LocalDraftsScreen(userId: widget.profile.id),
+      ),
+    );
+    if (mounted) {
+      context.read<ActivityProvider>().loadActivities(widget.profile.id);
+    }
+  }
+
   Widget _buildReportPlaceholder() {
-    return const SafeArea(
-      child: EmptyStateView(
-        icon: Icons.add_circle_outline_rounded,
-        title: 'Pusat Laporan & Draf',
-        description:
-            'Form Lapor Kehilangan (04), Lapor Temuan (05), dan Draf Lokal SQLite (06) '
-            'akan dihubungkan pada Modul 2 (T04–T06).',
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 104),
+        children: <Widget>[
+          const Text(
+            'Buat laporan',
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.ink,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Pilih jenis laporan atau kelola draf offline di perangkat ini.',
+            style: TextStyle(fontSize: 15, color: AppTheme.muted),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.selected,
+                foregroundColor: AppTheme.primary,
+                child: Icon(Icons.search_rounded),
+              ),
+              title: const Text(
+                'Lapor Kehilangan (Layar 04)',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text(
+                'Laporkan barang milikmu yang hilang untuk memantau kandidat.',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ReportLostScreen(
+                      userId: widget.profile.id,
+                      onSuccess: () {
+                        Navigator.of(context).pop();
+                        setState(() => _currentIndex = 2);
+                        context
+                            .read<ActivityProvider>()
+                            .loadActivities(widget.profile.id);
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.selected,
+                foregroundColor: AppTheme.primary,
+                child: Icon(Icons.inventory_2_outlined),
+              ),
+              title: const Text(
+                'Lapor Temuan (Layar 05)',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text(
+                'Laporkan barang yang kamu temukan lengkap dengan foto & ciri rahasia.',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ReportFoundScreen(
+                      userId: widget.profile.id,
+                      onSuccess: () {
+                        Navigator.of(context).pop();
+                        setState(() => _currentIndex = 2);
+                        context
+                            .read<ActivityProvider>()
+                            .loadActivities(widget.profile.id);
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.selected,
+                foregroundColor: AppTheme.primary,
+                child: Icon(Icons.folder_outlined),
+              ),
+              title: const Text(
+                'Draf Lokal SQLite (Layar 06)',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text(
+                'Buka, ubah, hapus, atau kirim ulang draf offline per akun.',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: _openLocalDrafts,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -256,12 +397,9 @@ class _AdminRoleShellState extends State<AdminRoleShell> {
       body: IndexedStack(
         index: _currentIndex,
         children: <Widget>[
-          _buildAdminPlaceholder(
-            title: 'Penerimaan',
-            heading: 'Area Operasional Petugas Pos',
-            description:
-                'Layar 13 (Penerimaan & Moderasi Barang) dikerjakan pada T13. '
-                'Ketuk tab Serah terima di kanan bawah untuk membuka Layar 15.',
+          ReceiveItemsScreen(
+            adminProfile: widget.profile,
+            isPreviewMode: widget.isPreviewMode,
             onLogout: logoutCallback,
           ),
           _buildAdminPlaceholder(
