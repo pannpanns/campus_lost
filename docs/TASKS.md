@@ -36,7 +36,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 - [x] **T02 — Layar 02: Daftar Mahasiswa**
   * **Target:** `register_screen.dart`, method register pada `auth_provider.dart` & `auth_repository.dart`
   * **Kriteria Uji:** Validasi NIM angka unik (6–20 digit), nama min. 3 karakter, fakultas/prodi, email valid (bebas domain), password min. 6 karakter; profil tersimpan dengan `role = 'student'` tanpa OTP email.
-- [ ] **T03 — Layar 03: Aktivitas Saya (+ Menu Tentang Tim)**
+- [x] **T03 — Layar 03: Aktivitas Saya (+ Menu Tentang Tim)**
   * **Target:** `activity_repository.dart`, `activity_provider.dart`, `my_activity_screen.dart`, `about_team_sheet.dart`
   * **Kriteria Uji:** Menampilkan daftar laporan kehilangan, temuan, dan klaim milik akun sendiri + badge status terbaru (notifikasi in-app); edit/hapus hanya aktif untuk temuan `pending_pos` dan laporan kehilangan `open` yang **belum dipakai di klaim mana pun** (teruji RLS); menu **Tentang Tim** menampilkan Nama, NIM, dan pembagian layar seluruh anggota.
 

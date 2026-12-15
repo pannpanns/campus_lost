@@ -87,24 +87,32 @@ class CampusConstants {
       name: 'Putu Evan Jagadish Satriana',
       nim: '2415051069',
       githubUsername: '@pannpanns',
+      screenNumbers: '01–03, 15',
+      roleDescription: 'Akun, aktivitas dan serah terima',
       moduleSummary: 'Modul 1 (Layar 01–03) + Admin Layar 15',
     ),
     TeamMemberInfo(
       name: 'I Putu Agus Martha Jaya',
       nim: '2415051097',
       githubUsername: '@TBD',
+      screenNumbers: '04–06, 13',
+      roleDescription: 'Laporan, draf dan penerimaan',
       moduleSummary: 'Modul 2 (Layar 04–06) + Admin Layar 13',
     ),
     TeamMemberInfo(
       name: 'Moch Rafael Firzallah',
       nim: '2415051083',
       githubUsername: '@TBD',
+      screenNumbers: '07–09',
+      roleDescription: 'Katalog, kandidat dan integrasi',
       moduleSummary: 'Modul 3 (Layar 07–09) + Koordinator T16',
     ),
     TeamMemberInfo(
       name: 'I Putu Anggara Rega Daffiary',
       nim: '2415051020',
       githubUsername: '@TBD',
+      screenNumbers: '10–12, 14',
+      roleDescription: 'Klaim, pengambilan dan pemeriksaan',
       moduleSummary: 'Modul 4 (Layar 10–12) + Admin Layar 14',
     ),
   ];
@@ -115,11 +123,15 @@ class TeamMemberInfo {
     required this.name,
     required this.nim,
     required this.githubUsername,
+    required this.screenNumbers,
+    required this.roleDescription,
     required this.moduleSummary,
   });
 
   final String name;
   final String nim;
   final String githubUsername;
+  final String screenNumbers;
+  final String roleDescription;
   final String moduleSummary;
 }

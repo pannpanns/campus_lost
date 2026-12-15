@@ -1,10 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../app.dart';
+import '../../../core/config/app_env.dart';
+import '../../../core/models/user_profile.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/orbit_button.dart';
 import '../../../core/widgets/orbit_field.dart';
+import '../providers/activity_provider.dart';
 import '../providers/auth_provider.dart';
+import '../repositories/activity_repository.dart';
 import 'register_screen.dart';
 
 /// Layar 01 · Masuk (mengikuti referensi visual `docs/orbit02/screens/01.png`).
@@ -60,6 +65,31 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const RegisterScreen(),
+      ),
+    );
+  }
+
+  void _openOfflinePreview() {
+    const previewProfile = UserProfile(
+      id: 'preview-student',
+      nim: '2415051069',
+      fullName: 'Putu Evan Jagadish Satriana',
+      facultyMajor: 'Teknik dan Kejuruan - Ilmu Komputer',
+      role: 'student',
+    );
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (previewContext) => ChangeNotifierProvider<ActivityProvider>(
+          create: (_) =>
+              ActivityProvider(repository: PreviewActivityRepository()),
+          child: StudentRoleShell(
+            profile: previewProfile,
+            initialIndex: 2,
+            isPreviewMode: true,
+            onExitPreview: () => Navigator.of(previewContext).pop(),
+          ),
+        ),
       ),
     );
   }
@@ -235,6 +265,28 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
+                if (!AppEnv.isConfigured)
+                  SizedBox(
+                    height: 44,
+                    child: TextButton.icon(
+                      onPressed: authProvider.isLoading
+                          ? null
+                          : _openOfflinePreview,
+                      icon: const Icon(
+                        Icons.visibility_outlined,
+                        size: 18,
+                        color: AppTheme.muted,
+                      ),
+                      label: const Text(
+                        'Pratinjau Layar 03 & Tentang Tim (Offline)',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: AppTheme.muted,
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

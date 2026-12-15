@@ -1,6 +1,7 @@
 import 'package:campus_lost/app.dart';
 import 'package:campus_lost/core/models/user_profile.dart';
 import 'package:campus_lost/features/auth_activity/providers/auth_provider.dart';
+import 'package:campus_lost/features/auth_activity/repositories/activity_repository.dart';
 import 'package:campus_lost/features/auth_activity/repositories/auth_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -196,7 +197,10 @@ void main() {
   group('AuthGate, LoginScreen & RegisterScreen Widget Tests', () {
     testWidgets('login student mengarahkan ke Beranda Mahasiswa', (tester) async {
       await tester.pumpWidget(
-        CampusLostApp(authRepository: FakeAuthRepository()),
+        CampusLostApp(
+          authRepository: FakeAuthRepository(),
+          activityRepository: PreviewActivityRepository(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -215,7 +219,10 @@ void main() {
 
     testWidgets('login admin mengarahkan ke Area Petugas Pos', (tester) async {
       await tester.pumpWidget(
-        CampusLostApp(authRepository: FakeAuthRepository()),
+        CampusLostApp(
+          authRepository: FakeAuthRepository(),
+          activityRepository: PreviewActivityRepository(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -239,7 +246,10 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        CampusLostApp(authRepository: FakeAuthRepository()),
+        CampusLostApp(
+          authRepository: FakeAuthRepository(),
+          activityRepository: PreviewActivityRepository(),
+        ),
       );
       await tester.pumpAndSettle();
 
