@@ -86,6 +86,9 @@ class FakeClaimRepository implements ClaimRepository {
   ) async {
     throw const ClaimFailure('Tidak digunakan pada pengujian T10.');
   }
+
+  @override
+  Future<PickupInfoData?> fetchPickupInfo(String claimId) async => null;
 }
 
 ReportModel _sampleFoundItem({

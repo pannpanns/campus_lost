@@ -31,6 +31,7 @@ import 'features/catalog_match/screens/item_detail_screen.dart';
 import 'features/claim_pickup/providers/claim_provider.dart';
 import 'features/claim_pickup/repositories/claim_repository.dart';
 import 'features/claim_pickup/screens/claim_detail_screen.dart';
+import 'features/claim_pickup/screens/my_pickup_screen.dart';
 import 'features/claim_pickup/screens/submit_claim_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
@@ -195,6 +196,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             onOpenLocalDrafts: _openLocalDrafts,
             onOpenCandidates: (item) => _openCandidates(item.report),
             onOpenClaimDetail: _openClaimDetail,
+            onOpenPickup: _openPickup,
             onLogout: widget.isPreviewMode
                 ? widget.onExitPreview
                 : () => context.read<AuthProvider>().logout(),
@@ -277,6 +279,60 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
           onViewActivity: () {
             Navigator.of(context).popUntil((route) => route.isFirst);
             setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+          onOpenPickup: (detail) {
+            _openPickupByData(
+              claimId: detail.claim.id,
+              initialPickup: PickupInfoData(
+                claim: detail.claim,
+                itemTitle: detail.itemTitle,
+                itemCategory: detail.itemCategory,
+                itemAreaName: detail.itemAreaName,
+                itemEventDate: detail.itemEventDate,
+                itemPublicPhotoUrl: detail.itemPublicPhotoUrl,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    if (mounted) {
+      context.read<ActivityProvider>().loadActivities(widget.profile.id);
+    }
+  }
+
+  Future<void> _openPickup(ActivityClaimItem item) async {
+    await _openPickupByData(
+      claimId: item.claim.id,
+      initialPickup: PickupInfoData(
+        claim: item.claim,
+        itemTitle: item.itemTitle,
+        itemCategory: item.itemCategory,
+        itemAreaName: '-',
+        itemPublicPhotoUrl: item.itemPhotoUrl,
+      ),
+    );
+  }
+
+  Future<void> _openPickupByData({
+    required String claimId,
+    PickupInfoData? initialPickup,
+  }) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MyPickupScreen(
+          claimId: claimId,
+          initialPickup: initialPickup,
+          onBackToActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+          onBackToCatalog: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 0);
+            context.read<CatalogProvider>().loadCatalog();
             context.read<ActivityProvider>().loadActivities(widget.profile.id);
           },
         ),

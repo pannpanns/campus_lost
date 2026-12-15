@@ -81,7 +81,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 - [x] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**
   * **Target:** `claim_detail_screen.dart`, panggil RPC `submit_additional_claim_proof`
   * **Kriteria Uji:** Menampilkan jawaban/bukti awal (read-only), status klaim, & catatan/alasan admin; jika status `need_more_proof`, pengguna hanya dapat **menambahkan** catatan/foto bukti susulan lewat RPC `submit_additional_claim_proof` tanpa mengubah bukti awal lalu status kembali `pending`; jika `rejected` tetap menampilkan alasan admin dan tanpa tombol klaim ulang.
-- [ ] **T12 — Layar 12: Pengambilan Saya**
+- [x] **T12 — Layar 12: Pengambilan Saya**
   * **Target:** `my_pickup_screen.dart`
   * **Kriteria Uji:** Saat klaim `approved`, tampilkan lokasi pos, jam layanan, dan `pickup_code` unik; setelah serah terima (`completed`), tampilkan bukti serah terima (nama penerima, petugas, dan waktu pengambilan).
 

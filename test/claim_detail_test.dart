@@ -96,6 +96,9 @@ class FakeClaimDetailRepository implements ClaimRepository {
     );
     return detail!;
   }
+
+  @override
+  Future<PickupInfoData?> fetchPickupInfo(String claimId) async => null;
 }
 
 ClaimDetailData _sampleClaimDetail({

@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/constants/campus_constants.dart';
 import '../../../core/models/claim_model.dart';
+import '../../../core/models/handover_model.dart';
 import '../../../core/models/report_model.dart';
 import '../../../core/services/supabase_service.dart';
 
@@ -79,6 +80,30 @@ class ClaimDetailData {
   final String? additionalProofSignedUrl;
 }
 
+/// Data lengkap Pengambilan Saya (Layar 12) untuk status `approved` (kode ambil & info pos)
+/// maupun `completed` (bukti serah terima dari tabel `handovers`).
+class PickupInfoData {
+  const PickupInfoData({
+    required this.claim,
+    required this.itemTitle,
+    required this.itemCategory,
+    required this.itemAreaName,
+    this.itemEventDate,
+    this.itemPublicPhotoUrl,
+    this.handover,
+    this.adminName,
+  });
+
+  final ClaimModel claim;
+  final String itemTitle;
+  final String itemCategory;
+  final String itemAreaName;
+  final DateTime? itemEventDate;
+  final String? itemPublicPhotoUrl;
+  final HandoverModel? handover;
+  final String? adminName;
+}
+
 /// Kontrak abstrak repositori klaim mahasiswa (T10–T12) agar mudah diuji dengan Fake Repository.
 abstract class ClaimRepository {
   /// Mengecek apakah mahasiswa sudah pernah mengajukan klaim pada barang temuan ini.
@@ -101,6 +126,9 @@ abstract class ClaimRepository {
   /// Mengunggah foto bukti susulan (opsional) ke bucket privat lalu memanggil RPC atomik
   /// `submit_additional_claim_proof` tanpa mengubah bukti/jawaban awal.
   Future<ClaimDetailData> submitAdditionalProof(AdditionalProofInput input);
+
+  /// Mengambil informasi pengambilan (Layar 12) termasuk kode ambil dan data serah terima (`handovers`).
+  Future<PickupInfoData?> fetchPickupInfo(String claimId);
 }
 
 /// Implementasi nyata repositori klaim menggunakan Supabase Database & Private Storage.
@@ -435,6 +463,83 @@ class SupabaseClaimRepository implements ClaimRepository {
     } catch (_) {
       throw const ClaimFailure(
         'Terjadi kendala saat mengirim bukti tambahan. Silakan coba lagi.',
+      );
+    }
+  }
+
+  @override
+  Future<PickupInfoData?> fetchPickupInfo(String claimId) async {
+    if (!SupabaseService.isInitialized) {
+      throw const ClaimFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=....',
+      );
+    }
+
+    final client = SupabaseService.client;
+    try {
+      final row = await client
+          .from('claims')
+          .select(
+            '*, found_report:reports!claims_found_report_id_fkey('
+            'title, category, area_name, event_date, public_photo_url)',
+          )
+          .eq('id', claimId.trim())
+          .maybeSingle();
+
+      if (row == null) {
+        return null;
+      }
+
+      final claim = ClaimModel.fromJson(row);
+      final foundReport = row['found_report'] as Map<String, dynamic>?;
+      final eventDateRaw = foundReport?['event_date'] as String?;
+
+      HandoverModel? handover;
+      String? adminName;
+      if (claim.isCompleted) {
+        final handoverRow = await client
+            .from('handovers')
+            .select(
+              '*, admin:profiles!handovers_admin_id_fkey(full_name)',
+            )
+            .eq('claim_id', claim.id)
+            .maybeSingle();
+
+        if (handoverRow != null) {
+          handover = HandoverModel.fromJson(handoverRow);
+          final adminMap = handoverRow['admin'] as Map<String, dynamic>?;
+          final rawAdminName = (adminMap?['full_name'] as String?)?.trim();
+          adminName = (rawAdminName != null && rawAdminName.isNotEmpty)
+              ? rawAdminName
+              : 'Petugas Pos Kampus';
+        }
+      }
+
+      return PickupInfoData(
+        claim: claim,
+        itemTitle: (foundReport?['title'] as String?) ?? 'Barang Temuan',
+        itemCategory: (foundReport?['category'] as String?) ?? 'Lainnya',
+        itemAreaName: (foundReport?['area_name'] as String?) ?? '-',
+        itemEventDate:
+            eventDateRaw != null ? DateTime.tryParse(eventDateRaw) : null,
+        itemPublicPhotoUrl: foundReport?['public_photo_url'] as String?,
+        handover: handover,
+        adminName: adminName,
+      );
+    } on PostgrestException catch (e) {
+      throw ClaimFailure('Gagal memuat informasi pengambilan: ${e.message}');
+    } on SocketException {
+      throw const ClaimFailure(
+        'Tidak ada koneksi internet. Periksa jaringanmu lalu coba lagi.',
+      );
+    } on TimeoutException {
+      throw const ClaimFailure(
+        'Koneksi ke server habis waktu. Silakan coba lagi.',
+      );
+    } catch (_) {
+      throw const ClaimFailure(
+        'Gagal memuat informasi pengambilan. Silakan coba lagi.',
       );
     }
   }

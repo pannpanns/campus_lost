@@ -27,6 +27,11 @@ class ClaimProvider extends ChangeNotifier {
   String? _additionalProofError;
   bool _additionalProofSubmitted = false;
 
+  // State T12 — Pengambilan Saya
+  bool _isLoadingPickup = false;
+  String? _pickupError;
+  PickupInfoData? _selectedPickupInfo;
+
   bool get isLoadingForm => _isLoadingForm;
   String? get formLoadError => _formLoadError;
   List<ReportModel> get myOpenLostReports =>
@@ -44,6 +49,10 @@ class ClaimProvider extends ChangeNotifier {
   bool get isSubmittingAdditionalProof => _isSubmittingAdditionalProof;
   String? get additionalProofError => _additionalProofError;
   bool get additionalProofSubmitted => _additionalProofSubmitted;
+
+  bool get isLoadingPickup => _isLoadingPickup;
+  String? get pickupError => _pickupError;
+  PickupInfoData? get selectedPickupInfo => _selectedPickupInfo;
 
   /// Validasi input ciri khusus barang (wajib `.trim()`, menolak kosong/spasi & < 3 karakter).
   String? validateClaimedClue(String? value) {
@@ -295,6 +304,29 @@ class ClaimProvider extends ChangeNotifier {
   void clearAdditionalProofError() {
     if (_additionalProofError != null) {
       _additionalProofError = null;
+      notifyListeners();
+    }
+  }
+
+  /// Memuat informasi pengambilan & bukti serah terima untuk Layar 12 (Pengambilan Saya).
+  Future<void> loadPickupInfo(
+    String claimId, {
+    PickupInfoData? initialPickup,
+  }) async {
+    _isLoadingPickup = true;
+    _pickupError = null;
+    _selectedPickupInfo = initialPickup;
+    notifyListeners();
+
+    try {
+      final fetched = await repository.fetchPickupInfo(claimId);
+      _selectedPickupInfo = fetched;
+    } on ClaimFailure catch (e) {
+      _pickupError = e.message;
+    } catch (_) {
+      _pickupError = 'Gagal memuat informasi pengambilan. Silakan coba lagi.';
+    } finally {
+      _isLoadingPickup = false;
       notifyListeners();
     }
   }
