@@ -28,6 +28,9 @@ import 'features/catalog_match/repositories/catalog_repository.dart';
 import 'features/catalog_match/screens/candidate_matches_screen.dart';
 import 'features/catalog_match/screens/catalog_screen.dart';
 import 'features/catalog_match/screens/item_detail_screen.dart';
+import 'features/claim_pickup/providers/claim_provider.dart';
+import 'features/claim_pickup/repositories/claim_repository.dart';
+import 'features/claim_pickup/screens/submit_claim_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
 import 'features/report_draft/repositories/draft_repository.dart';
@@ -42,6 +45,7 @@ class CampusLostApp extends StatelessWidget {
     this.authRepository,
     this.activityRepository,
     this.catalogRepository,
+    this.claimRepository,
     this.handoverRepository,
     this.receiveItemsRepository,
     this.reportRepository,
@@ -52,6 +56,7 @@ class CampusLostApp extends StatelessWidget {
   final AuthRepository? authRepository;
   final ActivityRepository? activityRepository;
   final CatalogRepository? catalogRepository;
+  final ClaimRepository? claimRepository;
   final HandoverRepository? handoverRepository;
   final ReceiveItemsRepository? receiveItemsRepository;
   final ReportRepository? reportRepository;
@@ -62,6 +67,7 @@ class CampusLostApp extends StatelessWidget {
     final authRepo = authRepository ?? const SupabaseAuthRepository();
     final actRepo = activityRepository ?? const SupabaseActivityRepository();
     final catRepo = catalogRepository ?? const SupabaseCatalogRepository();
+    final clRepo = claimRepository ?? const SupabaseClaimRepository();
     final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
     final receiveRepo =
         receiveItemsRepository ?? const SupabaseReceiveItemsRepository();
@@ -81,6 +87,9 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<MatchProvider>(
           create: (_) => MatchProvider(repository: catRepo),
+        ),
+        ChangeNotifierProvider<ClaimProvider>(
+          create: (_) => ClaimProvider(repository: clRepo),
         ),
         ChangeNotifierProvider<HandoverProvider>(
           create: (_) => HandoverProvider(repository: handRepo),
@@ -207,20 +216,44 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
         builder: (_) => CandidateMatchesScreen(
           userId: widget.profile.id,
           initialLostReport: lostReport,
-          onSelectCandidate: _openItemDetail,
+          onSelectCandidate: (candidate) => _openItemDetail(
+            candidate,
+            initialLostReportId: lostReport.id,
+          ),
           onCreateLostReport: _openReportLost,
         ),
       ),
     );
   }
 
-  void _openItemDetail(ReportModel item) {
+  void _openItemDetail(ReportModel item, {String? initialLostReportId}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ItemDetailScreen(
           reportId: item.id,
           currentUserId: widget.profile.id,
           initialItem: item,
+          onClaimTap: (foundItem) => _openSubmitClaim(
+            foundItem,
+            initialLostReportId: initialLostReportId,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openSubmitClaim(ReportModel foundItem, {String? initialLostReportId}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SubmitClaimScreen(
+          foundItem: foundItem,
+          claimantId: widget.profile.id,
+          initialLostReportId: initialLostReportId,
+          onViewActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
         ),
       ),
     );

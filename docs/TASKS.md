@@ -13,7 +13,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 | 1 | `2415051069` — Putu Evan Jagadish Satriana | `@pannpanns` | `T01`–`T03` (Akun & Aktivitas) + `T15` (Admin: Serah Terima) | `lib/features/auth_activity/`, `lib/features/admin_ops/screens/handover_screen.dart` |
 | 2 | `2415051097` — I Putu Agus Martha Jaya | `@agusmarthajaya-lab` | `T04`–`T06` (Laporan & Draf SQLite) + `T13` (Admin: Penerimaan Barang) | `lib/features/report_draft/`, `lib/features/admin_ops/screens/receive_items_screen.dart` |
 | 3 | `2415051083` — Moch Rafael Firzallah | `@rafaelfirzallah-30` | `T07`–`T09` (Katalog & Pencocokan) + Koordinator `T16` | `lib/features/catalog_match/`, `test/` |
-| 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@TBD` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
+| 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@anggara-oss` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
 
 ---
 
@@ -75,7 +75,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 4 — Klaim & Pengambilan Mahasiswa (`lib/features/claim_pickup/`)
 **PIC:** I Putu Anggara Rega Daffiary (`2415051020`)
 
-- [ ] **T10 — Layar 10: Ajukan Klaim**
+- [x] **T10 — Layar 10: Ajukan Klaim**
   * **Target:** `claim_repository.dart`, `claim_provider.dart`, `submit_claim_screen.dart`
   * **Kriteria Uji:** Mengisi ciri khusus, opsional menautkan `lost_report_id` (hanya menawarkan laporan kehilangan `open` milik pengaju sendiri — diverifikasi RLS), opsional unggah bukti foto ke `private-evidence/claims/<claimant_id>/`; menolak spasi kosong; memblokir klaim ganda pada barang yang sama.
 - [ ] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**

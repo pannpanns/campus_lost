@@ -13,7 +13,7 @@ Disusun untuk **Proyek UAS Pengembangan Aplikasi Mobile — Universitas Pendidik
 | 1 | Putu Evan Jagadish Satriana | 2415051069 | `@pannpanns` | Modul 1 — Akun & Aktivitas (Layar 01–03) + Admin Layar 15 |
 | 2 | I Putu Agus Martha Jaya | 2415051097 | `@agusmarthajaya-lab` | Modul 2 — Laporan & Draf SQLite (Layar 04–06) + Admin Layar 13 |
 | 3 | Moch Rafael Firzallah | 2415051083 | `@rafaelfirzallah-30` | Modul 3 — Katalog & Pencocokan (Layar 07–09) + Koordinator `T16` |
-| 4 | I Putu Anggara Rega Daffiary | 2415051020 | `@TBD` | Modul 4 — Klaim & Pengambilan (Layar 10–12) + Admin Layar 14 |
+| 4 | I Putu Anggara Rega Daffiary | 2415051020 | `@anggara-oss` | Modul 4 — Klaim & Pengambilan (Layar 10–12) + Admin Layar 14 |
 
 ---
 
