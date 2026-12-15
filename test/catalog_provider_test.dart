@@ -108,6 +108,28 @@ class FakeCatalogRepository implements CatalogRepository {
     }
     return List<ReportModel>.from(_items);
   }
+
+  @override
+  Future<ReportModel?> fetchPublishedItemById(String reportId) async {
+    if (completer != null) {
+      final items = await completer!.future;
+      for (final item in items) {
+        if (item.id == reportId && item.isPublished) {
+          return item;
+        }
+      }
+      return null;
+    }
+    if (shouldFail) {
+      throw const CatalogFailure('Gagal memuat detail barang dari server.');
+    }
+    for (final item in _items) {
+      if (item.id == reportId && item.isPublished) {
+        return item;
+      }
+    }
+    return null;
+  }
 }
 
 Widget _wrapCatalogScreen({

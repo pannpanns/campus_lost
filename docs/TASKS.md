@@ -63,7 +63,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 - [x] **T07 — Layar 07: Katalog Temuan**
   * **Target:** `catalog_repository.dart`, `catalog_provider.dart`, `catalog_screen.dart`
   * **Kriteria Uji:** Hanya menampilkan temuan berstatus `published`; mendukung pencarian teks + filter kategori & area; menangani *loading*, *empty state*, dan *error + retry*.
-- [ ] **T08 — Layar 08: Detail Barang**
+- [x] **T08 — Layar 08: Detail Barang**
   * **Target:** `item_detail_screen.dart`
   * **Kriteria Uji:** Menampilkan foto publik (atau placeholder jika disembunyikan admin), ciri umum, area, tanggal, status di pos, dan tombol **Ajukan Klaim** (nonaktif jika barang milik penemu sendiri); ciri rahasia tidak pernah tampil.
 - [ ] **T09 — Layar 09: Kandidat untuk Laporan Saya**

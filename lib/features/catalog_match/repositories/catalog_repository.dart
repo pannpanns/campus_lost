@@ -20,6 +20,8 @@ abstract class CatalogRepository {
     String? category,
     String? areaName,
   });
+
+  Future<ReportModel?> fetchPublishedItemById(String reportId);
 }
 
 /// Implementasi nyata Katalog Temuan memakai tabel `reports` di Supabase.
@@ -82,6 +84,42 @@ class SupabaseCatalogRepository implements CatalogRepository {
     } catch (_) {
       throw const CatalogFailure(
         'Koneksi ke server gagal saat memuat katalog temuan.',
+      );
+    }
+  }
+
+  @override
+  Future<ReportModel?> fetchPublishedItemById(String reportId) async {
+    if (!SupabaseService.isInitialized) {
+      throw const CatalogFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=...',
+      );
+    }
+
+    final client = SupabaseService.client;
+    try {
+      final raw = await client
+          .from('reports')
+          .select()
+          .eq('id', reportId)
+          .eq('type', 'found')
+          .eq('status', 'published')
+          .maybeSingle();
+
+      if (raw == null) {
+        return null;
+      }
+
+      final report = ReportModel.fromJson(raw);
+      return report.isPublished ? report : null;
+    } on PostgrestException {
+      throw const CatalogFailure(
+        'Gagal memuat detail barang temuan. Silakan coba lagi.',
+      );
+    } catch (_) {
+      throw const CatalogFailure(
+        'Koneksi ke server gagal saat memuat detail barang.',
       );
     }
   }

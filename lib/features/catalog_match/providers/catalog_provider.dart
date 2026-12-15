@@ -18,11 +18,19 @@ class CatalogProvider extends ChangeNotifier {
   String? _selectedCategory;
   String? _selectedArea;
 
+  bool _isDetailLoading = false;
+  String? _detailErrorMessage;
+  ReportModel? _selectedItem;
+
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   String get searchQuery => _searchQuery;
   String? get selectedCategory => _selectedCategory;
   String? get selectedArea => _selectedArea;
+
+  bool get isDetailLoading => _isDetailLoading;
+  String? get detailErrorMessage => _detailErrorMessage;
+  ReportModel? get selectedItem => _selectedItem;
 
   bool get hasActiveFilter =>
       _selectedCategory != null || _selectedArea != null;
@@ -143,6 +151,46 @@ class CatalogProvider extends ChangeNotifier {
     _selectedCategory = null;
     _selectedArea = null;
     notifyListeners();
+  }
+
+  /// Menyiapkan atau menyegarkan detail barang untuk Layar 08.
+  Future<void> loadItemDetail(
+    String reportId, {
+    ReportModel? initialItem,
+    bool forceRefresh = false,
+  }) async {
+    if (initialItem != null && !forceRefresh) {
+      _selectedItem = initialItem;
+      _detailErrorMessage = null;
+      _isDetailLoading = false;
+      notifyListeners();
+      return;
+    }
+
+    if (_isDetailLoading) {
+      return;
+    }
+
+    _isDetailLoading = true;
+    _detailErrorMessage = null;
+    if (initialItem != null) {
+      _selectedItem = initialItem;
+    } else if (!forceRefresh) {
+      _selectedItem = null;
+    }
+    notifyListeners();
+
+    try {
+      final fetched = await repository.fetchPublishedItemById(reportId);
+      _selectedItem = fetched;
+    } on CatalogFailure catch (e) {
+      _detailErrorMessage = e.message;
+    } catch (_) {
+      _detailErrorMessage = 'Terjadi kesalahan saat memuat detail barang.';
+    } finally {
+      _isDetailLoading = false;
+      notifyListeners();
+    }
   }
 
   String? _normalizeOption(String? value) {

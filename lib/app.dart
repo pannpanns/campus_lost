@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/constants/campus_constants.dart';
+import 'core/models/report_model.dart';
 import 'core/models/user_profile.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/loading_view.dart';
@@ -24,6 +25,7 @@ import 'features/auth_activity/screens/my_activity_screen.dart';
 import 'features/catalog_match/providers/catalog_provider.dart';
 import 'features/catalog_match/repositories/catalog_repository.dart';
 import 'features/catalog_match/screens/catalog_screen.dart';
+import 'features/catalog_match/screens/item_detail_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
 import 'features/report_draft/repositories/draft_repository.dart';
@@ -164,6 +166,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
           CatalogScreen(
             profile: widget.profile,
             onCreateLostReport: _openReportLost,
+            onItemTap: _openItemDetail,
             onProfileTap: () {
               setState(() {
                 _currentIndex = 2;
@@ -188,6 +191,18 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             _currentIndex = index;
           });
         },
+      ),
+    );
+  }
+
+  void _openItemDetail(ReportModel item) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ItemDetailScreen(
+          reportId: item.id,
+          currentUserId: widget.profile.id,
+          initialItem: item,
+        ),
       ),
     );
   }
