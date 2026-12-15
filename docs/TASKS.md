@@ -12,7 +12,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 |---|---|---|---|---|
 | 1 | `2415051069` — Putu Evan Jagadish Satriana | `@pannpanns` | `T01`–`T03` (Akun & Aktivitas) + `T15` (Admin: Serah Terima) | `lib/features/auth_activity/`, `lib/features/admin_ops/screens/handover_screen.dart` |
 | 2 | `2415051097` — I Putu Agus Martha Jaya | `@agusmarthajaya-lab` | `T04`–`T06` (Laporan & Draf SQLite) + `T13` (Admin: Penerimaan Barang) | `lib/features/report_draft/`, `lib/features/admin_ops/screens/receive_items_screen.dart` |
-| 3 | `2415051083` — Moch Rafael Firzallah | `@TBD` | `T07`–`T09` (Katalog & Pencocokan) + Koordinator `T16` | `lib/features/catalog_match/`, `test/` |
+| 3 | `2415051083` — Moch Rafael Firzallah | `@rafaelfirzallah-30` | `T07`–`T09` (Katalog & Pencocokan) + Koordinator `T16` | `lib/features/catalog_match/`, `test/` |
 | 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@TBD` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
 
 ---
@@ -60,7 +60,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 3 — Pencarian & Pencocokan (`lib/features/catalog_match/`)
 **PIC:** Moch Rafael Firzallah (`2415051083`)
 
-- [ ] **T07 — Layar 07: Katalog Temuan**
+- [x] **T07 — Layar 07: Katalog Temuan**
   * **Target:** `catalog_repository.dart`, `catalog_provider.dart`, `catalog_screen.dart`
   * **Kriteria Uji:** Hanya menampilkan temuan berstatus `published`; mendukung pencarian teks + filter kategori & area; menangani *loading*, *empty state*, dan *error + retry*.
 - [ ] **T08 — Layar 08: Detail Barang**
