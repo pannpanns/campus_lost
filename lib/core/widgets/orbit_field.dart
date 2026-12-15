@@ -13,6 +13,7 @@ class OrbitField extends StatelessWidget {
     this.textInputAction,
     this.obscureText = false,
     this.enabled = true,
+    this.errorText,
     this.suffixIcon,
     this.validator,
     this.onChanged,
@@ -26,6 +27,7 @@ class OrbitField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final bool obscureText;
   final bool enabled;
+  final String? errorText;
   final Widget? suffixIcon;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -61,6 +63,7 @@ class OrbitField extends StatelessWidget {
           ),
           decoration: InputDecoration(
             hintText: hintText,
+            errorText: errorText,
             suffixIcon: suffixIcon,
             constraints: const BoxConstraints(minHeight: 50),
           ),

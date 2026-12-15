@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/orbit_button.dart';
 import '../../../core/widgets/orbit_field.dart';
 import '../providers/auth_provider.dart';
+import 'register_screen.dart';
 
 /// Layar 01 · Masuk (mengikuti referensi visual `docs/orbit02/screens/01.png`).
 class LoginScreen extends StatefulWidget {
@@ -50,14 +51,15 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _handleRegisterTap() {
+    context.read<AuthProvider>().clearError();
     if (widget.onNavigateToRegister != null) {
       widget.onNavigateToRegister!();
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Layar 02 (Daftar Mahasiswa) akan dihubungkan pada tahap T02.'),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const RegisterScreen(),
       ),
     );
   }

@@ -35,6 +35,53 @@ class CampusConstants {
     'Area Lainnya',
   ];
 
+  static const Map<String, List<String>> facultyPrograms =
+      <String, List<String>>{
+    'Teknik dan Kejuruan': <String>[
+      'Pendidikan Teknik Informatika',
+      'Ilmu Komputer',
+      'Sistem Informasi',
+      'Teknologi Rekayasa Perangkat Lunak',
+      'Pendidikan Teknik Elektro',
+      'Pendidikan Teknik Mesin',
+    ],
+    'Matematika dan Ilmu Pengetahuan Alam': <String>[
+      'Pendidikan Matematika',
+      'Pendidikan Fisika',
+      'Pendidikan Biologi',
+      'Pendidikan Kimia',
+    ],
+    'Ilmu Pendidikan': <String>[
+      'Pendidikan Guru Sekolah Dasar',
+      'Bimbingan dan Konseling',
+      'Teknologi Pendidikan',
+    ],
+    'Ekonomi': <String>[
+      'Manajemen',
+      'Akuntansi',
+      'Pendidikan Ekonomi',
+    ],
+    'Bahasa dan Seni': <String>[
+      'Pendidikan Bahasa Inggris',
+      'Pendidikan Bahasa dan Sastra Indonesia',
+      'Desain Komunikasi Visual',
+    ],
+    'Hukum dan Ilmu Sosial': <String>[
+      'Ilmu Hukum',
+      'Pendidikan Sejarah',
+      'Pendidikan Geografi',
+    ],
+    'Olahraga dan Kesehatan': <String>[
+      'Pendidikan Jasmani, Kesehatan dan Rekreasi',
+      'Ilmu Keolahragaan',
+    ],
+    'Kedokteran': <String>[
+      'Kedokteran',
+      'Keperawatan',
+      'Kebidanan',
+    ],
+  };
+
   static const List<TeamMemberInfo> teamMembers = <TeamMemberInfo>[
     TeamMemberInfo(
       name: 'Putu Evan Jagadish Satriana',

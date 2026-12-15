@@ -10,6 +10,11 @@ class FakeAuthRepository implements AuthRepository {
 
   UserProfile? initialUser;
   UserProfile? _activeUser;
+  final Set<String> _usedNims = <String>{'2415051069'};
+  final Set<String> _usedEmails = <String>{
+    'evan@campus.ac.id',
+    'admin@campus.ac.id',
+  };
 
   static const UserProfile studentProfile = UserProfile(
     id: 'uid-student',
@@ -50,6 +55,41 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<UserProfile> signUpStudent({
+    required String fullName,
+    required String nim,
+    required String facultyMajor,
+    required String email,
+    required String password,
+  }) async {
+    if (_usedEmails.contains(email)) {
+      throw const AuthFailure(
+        'Email ini sudah terdaftar. Silakan masuk dengan akun Anda.',
+        field: 'email',
+      );
+    }
+    if (_usedNims.contains(nim)) {
+      throw const AuthFailure(
+        'NIM ini sudah terdaftar pada akun lain.',
+        field: 'nim',
+      );
+    }
+
+    _usedEmails.add(email);
+    _usedNims.add(nim);
+
+    final created = UserProfile(
+      id: 'uid-$nim',
+      nim: nim,
+      fullName: fullName,
+      facultyMajor: facultyMajor,
+      role: 'student',
+    );
+    _activeUser = created;
+    return created;
+  }
+
+  @override
   Future<void> signOut() async {
     _activeUser = null;
     initialUser = null;
@@ -80,7 +120,10 @@ void main() {
 
       expect(result, isFalse);
       expect(provider.currentUser, isNull);
-      expect(provider.errorMessage, equals('Email atau kata sandi tidak cocok.'));
+      expect(
+        provider.errorMessage,
+        equals('Email atau kata sandi tidak cocok.'),
+      );
     });
 
     test('login student berhasil dan logout mengosongkan sesi', () async {
@@ -97,9 +140,60 @@ void main() {
       await provider.logout();
       expect(provider.currentUser, isNull);
     });
+
+    test('registrasi menolak NIM duplikat pada bidang nimError', () async {
+      final provider = AuthProvider(repository: FakeAuthRepository());
+      await provider.restoreSession();
+
+      final ok = await provider.registerStudent(
+        fullName: 'Ayu Lestari',
+        nim: '2415051069',
+        facultyMajor: 'Teknik dan Kejuruan - Ilmu Komputer',
+        email: 'ayu.baru@example.com',
+        password: 'password123',
+      );
+
+      expect(ok, isFalse);
+      expect(provider.nimError, contains('sudah terdaftar'));
+      expect(provider.emailError, isNull);
+    });
+
+    test('registrasi menolak email duplikat pada bidang emailError', () async {
+      final provider = AuthProvider(repository: FakeAuthRepository());
+      await provider.restoreSession();
+
+      final ok = await provider.registerStudent(
+        fullName: 'Ayu Lestari',
+        nim: '2415051999',
+        facultyMajor: 'Teknik dan Kejuruan - Ilmu Komputer',
+        email: 'evan@campus.ac.id',
+        password: 'password123',
+      );
+
+      expect(ok, isFalse);
+      expect(provider.emailError, contains('sudah terdaftar'));
+      expect(provider.nimError, isNull);
+    });
+
+    test('registrasi mahasiswa valid membuat profil ber-role student', () async {
+      final provider = AuthProvider(repository: FakeAuthRepository());
+      await provider.restoreSession();
+
+      final ok = await provider.registerStudent(
+        fullName: 'Ayu Lestari',
+        nim: '2415051001',
+        facultyMajor: 'Teknik dan Kejuruan - Pendidikan Teknik Informatika',
+        email: 'ayu@example.com',
+        password: 'password123',
+      );
+
+      expect(ok, isTrue);
+      expect(provider.currentUser?.role, equals('student'));
+      expect(provider.currentUser?.nim, equals('2415051001'));
+    });
   });
 
-  group('AuthGate & LoginScreen Widget Tests', () {
+  group('AuthGate, LoginScreen & RegisterScreen Widget Tests', () {
     testWidgets('login student mengarahkan ke Beranda Mahasiswa', (tester) async {
       await tester.pumpWidget(
         CampusLostApp(authRepository: FakeAuthRepository()),
@@ -139,6 +233,34 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Selamat datang!'), findsOneWidget);
+    });
+
+    testWidgets('navigasi ke Layar 02 dan daftar mahasiswa baru berhasil', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        CampusLostApp(authRepository: FakeAuthRepository()),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Belum punya akun? Daftar'));
+      await tester.tap(find.text('Belum punya akun? Daftar'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Buat akun'), findsOneWidget);
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'Ayu Lestari');
+      await tester.enterText(fields.at(1), '2415051001');
+      await tester.enterText(fields.at(2), 'ayu@example.com');
+      await tester.enterText(fields.at(3), 'rahasia123');
+
+      await tester.ensureVisible(find.text('Daftar'));
+      await tester.tap(find.text('Daftar'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Beranda Mahasiswa'), findsOneWidget);
+      expect(find.text('Halo, Ayu Lestari'), findsOneWidget);
     });
   });
 }
