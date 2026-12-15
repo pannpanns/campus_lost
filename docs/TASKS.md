@@ -11,7 +11,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 | No | NIM & Nama Mahasiswa | GitHub | ID Task & Modul | Folder / File Utama |
 |---|---|---|---|---|
 | 1 | `2415051069` — Putu Evan Jagadish Satriana | `@pannpanns` | `T01`–`T03` (Akun & Aktivitas) + `T15` (Admin: Serah Terima) | `lib/features/auth_activity/`, `lib/features/admin_ops/screens/handover_screen.dart` |
-| 2 | `2415051097` — I Putu Agus Martha Jaya | `@TBD` | `T04`–`T06` (Laporan & Draf SQLite) + `T13` (Admin: Penerimaan Barang) | `lib/features/report_draft/`, `lib/features/admin_ops/screens/receive_items_screen.dart` |
+| 2 | `2415051097` — I Putu Agus Martha Jaya | `@agusmarthajaya-lab` | `T04`–`T06` (Laporan & Draf SQLite) + `T13` (Admin: Penerimaan Barang) | `lib/features/report_draft/`, `lib/features/admin_ops/screens/receive_items_screen.dart` |
 | 3 | `2415051083` — Moch Rafael Firzallah | `@TBD` | `T07`–`T09` (Katalog & Pencocokan) + Koordinator `T16` | `lib/features/catalog_match/`, `test/` |
 | 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@TBD` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
 
@@ -45,13 +45,13 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 2 — Pembuatan Laporan & Draf SQLite (`lib/features/report_draft/`)
 **PIC:** I Putu Agus Martha Jaya (`2415051097`)
 
-- [ ] **T04 — Layar 04: Lapor Kehilangan**
+- [x] **T04 — Layar 04: Lapor Kehilangan**
   * **Target:** `report_repository.dart`, `report_provider.dart`, `report_lost_screen.dart`
   * **Kriteria Uji:** Form kategori, judul, deskripsi, tanggal, GPS + *fallback* gedung manual (tidak *crash* saat izin GPS ditolak), foto opsional terkompresi; tombol Kirim atau Simpan Draf berfungsi; gagal koneksi otomatis menawarkan simpan ke SQLite.
-- [ ] **T05 — Layar 05: Lapor Temuan (Ciri Publik vs Rahasia + Foto Privat)**
+- [x] **T05 — Layar 05: Lapor Temuan (Ciri Publik vs Rahasia + Foto Privat)**
   * **Target:** `report_found_screen.dart`, unggah foto asli ke `private-evidence/found/<user_id>/`, panggil RPC atomik `create_found_report_with_secret`
   * **Kriteria Uji:** Memisahkan deskripsi publik dan **ciri rahasia** (tersimpan atomik ke `reports` + `report_private_details`); foto wajib terkompresi (< 1 MB) dan masuk bucket privat sejak awal (`public_photo_url` tetap `null` sampai dimoderasi Admin); bila koneksi mati saat kirim, laporan & path foto lokal tersimpan aman ke SQLite atas `user_id` aktif.
-- [ ] **T06 — Layar 06: Draf Lokal (SQLite per Akun)**
+- [x] **T06 — Layar 06: Draf Lokal (SQLite per Akun)**
   * **Target:** `draft_repository.dart`, `draft_provider.dart`, `local_drafts_screen.dart`
   * **Kriteria Uji:** Hanya menampilkan draf milik `user_id` akun yang sedang login (aman saat ganti akun di 1 HP); draf & foto tetap muncul setelah aplikasi ditutup dan dibuka ulang; bisa edit & hapus draf; **jika file foto lokal terhapus, draf Lapor Temuan (`found`) wajib diganti/foto ulang sebelum kirim, sedangkan draf Lapor Kehilangan (`lost`) boleh dilanjutkan tanpa foto**; draf baru ditandai `sent` setelah unggah foto (jika wajib) dan RPC/insert Supabase dengan `client_draft_id` berhasil lengkap (hanya 1 laporan tercatat).
 
@@ -90,7 +90,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 5 — Operasional Petugas Pos (`lib/features/admin_ops/`)
 **Pembagian PIC (Tim 4 Orang):** `T13` → `2415051097`, `T14` → `2415051020`, `T15` → `2415051069`
 
-- [ ] **T13 — Layar 13: Penerimaan Barang (Admin)**
+- [x] **T13 — Layar 13: Penerimaan Barang (Admin)**
   * **PIC:** I Putu Agus Martha Jaya (`2415051097`)
   * **Target:** `receive_items_screen.dart` + method penerimaan fisik & moderasi di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan antrean temuan `pending_pos` dan `received`, ciri rahasia, dan foto asli penemu (via *signed URL* dari `private-evidence`); admin dapat mencatat barang fisik diterima terlebih dahulu (`pending_pos` → `received`), lalu menyunting deskripsi publik, menyembunyikan foto penemu, atau menyalin/mengunggah foto aman pilihan admin ke `public-item-photos` sebelum menerbitkan (`published`) atau menolak (`rejected`).

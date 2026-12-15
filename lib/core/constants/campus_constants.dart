@@ -94,7 +94,7 @@ class CampusConstants {
     TeamMemberInfo(
       name: 'I Putu Agus Martha Jaya',
       nim: '2415051097',
-      githubUsername: '@TBD',
+      githubUsername: '@agusmarthajaya-lab',
       screenNumbers: '04–06, 13',
       roleDescription: 'Laporan, draf dan penerimaan',
       moduleSummary: 'Modul 2 (Layar 04–06) + Admin Layar 13',
