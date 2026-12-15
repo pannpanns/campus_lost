@@ -102,7 +102,7 @@ class CampusConstants {
     TeamMemberInfo(
       name: 'Moch Rafael Firzallah',
       nim: '2415051083',
-      githubUsername: '@TBD',
+      githubUsername: '@rafaelfirzallah-30',
       screenNumbers: '07–09',
       roleDescription: 'Katalog, kandidat dan integrasi',
       moduleSummary: 'Modul 3 (Layar 07–09) + Koordinator T16',

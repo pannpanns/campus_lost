@@ -21,6 +21,9 @@ import 'features/auth_activity/repositories/activity_repository.dart';
 import 'features/auth_activity/repositories/auth_repository.dart';
 import 'features/auth_activity/screens/login_screen.dart';
 import 'features/auth_activity/screens/my_activity_screen.dart';
+import 'features/catalog_match/providers/catalog_provider.dart';
+import 'features/catalog_match/repositories/catalog_repository.dart';
+import 'features/catalog_match/screens/catalog_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
 import 'features/report_draft/repositories/draft_repository.dart';
@@ -34,6 +37,7 @@ class CampusLostApp extends StatelessWidget {
     super.key,
     this.authRepository,
     this.activityRepository,
+    this.catalogRepository,
     this.handoverRepository,
     this.receiveItemsRepository,
     this.reportRepository,
@@ -43,6 +47,7 @@ class CampusLostApp extends StatelessWidget {
   /// Opsional untuk menyuntikkan Fake Repository saat pengujian otomatis.
   final AuthRepository? authRepository;
   final ActivityRepository? activityRepository;
+  final CatalogRepository? catalogRepository;
   final HandoverRepository? handoverRepository;
   final ReceiveItemsRepository? receiveItemsRepository;
   final ReportRepository? reportRepository;
@@ -52,6 +57,7 @@ class CampusLostApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final authRepo = authRepository ?? const SupabaseAuthRepository();
     final actRepo = activityRepository ?? const SupabaseActivityRepository();
+    final catRepo = catalogRepository ?? const SupabaseCatalogRepository();
     final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
     final receiveRepo =
         receiveItemsRepository ?? const SupabaseReceiveItemsRepository();
@@ -65,6 +71,9 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ActivityProvider>(
           create: (_) => ActivityProvider(repository: actRepo),
+        ),
+        ChangeNotifierProvider<CatalogProvider>(
+          create: (_) => CatalogProvider(repository: catRepo),
         ),
         ChangeNotifierProvider<HandoverProvider>(
           create: (_) => HandoverProvider(repository: handRepo),
@@ -152,7 +161,15 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
       body: IndexedStack(
         index: _currentIndex,
         children: <Widget>[
-          _buildCatalogPlaceholder(),
+          CatalogScreen(
+            profile: widget.profile,
+            onCreateLostReport: _openReportLost,
+            onProfileTap: () {
+              setState(() {
+                _currentIndex = 2;
+              });
+            },
+          ),
           _buildReportPlaceholder(),
           MyActivityScreen(
             profile: widget.profile,
@@ -175,55 +192,17 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
     );
   }
 
-  Widget _buildCatalogPlaceholder() {
-    return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 104),
-        children: <Widget>[
-          const Text(
-            'Beranda Mahasiswa',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.ink,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  const StatusBadge(status: 'published'),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Halo, ${widget.profile.fullName}',
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'NIM ${widget.profile.nim} • ${widget.profile.facultyMajor}',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppTheme.muted,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Tab Katalog Temuan (Layar 07) akan diisi oleh Modul 3 (T07–T09). '
-                    'Ketuk tab Aktivitas di kanan bawah untuk membuka Layar 03.',
-                    style: TextStyle(fontSize: 13, color: AppTheme.muted),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+  void _openReportLost() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ReportLostScreen(
+          userId: widget.profile.id,
+          onSuccess: () {
+            Navigator.of(context).pop();
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+        ),
       ),
     );
   }
@@ -274,22 +253,7 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
                 'Laporkan barang milikmu yang hilang untuk memantau kandidat.',
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ReportLostScreen(
-                      userId: widget.profile.id,
-                      onSuccess: () {
-                        Navigator.of(context).pop();
-                        setState(() => _currentIndex = 2);
-                        context
-                            .read<ActivityProvider>()
-                            .loadActivities(widget.profile.id);
-                      },
-                    ),
-                  ),
-                );
-              },
+              onTap: _openReportLost,
             ),
           ),
           const SizedBox(height: 12),
