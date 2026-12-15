@@ -1,12 +1,31 @@
 import 'package:campus_lost/app.dart';
+import 'package:campus_lost/core/models/report_model.dart';
 import 'package:campus_lost/core/models/user_profile.dart';
 import 'package:campus_lost/features/admin_ops/repositories/handover_repository.dart';
 import 'package:campus_lost/features/admin_ops/repositories/receive_items_repository.dart';
 import 'package:campus_lost/features/auth_activity/providers/auth_provider.dart';
 import 'package:campus_lost/features/auth_activity/repositories/activity_repository.dart';
 import 'package:campus_lost/features/auth_activity/repositories/auth_repository.dart';
+import 'package:campus_lost/features/catalog_match/repositories/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+class _StubCatalogRepository implements CatalogRepository {
+  @override
+  Future<List<ReportModel>> fetchPublishedFoundItems({
+    String? query,
+    String? category,
+    String? areaName,
+  }) async =>
+      <ReportModel>[];
+
+  @override
+  Future<ReportModel?> fetchPublishedItemById(String reportId) async => null;
+
+  @override
+  Future<List<ReportModel>> fetchMyOpenLostReports(String userId) async =>
+      <ReportModel>[];
+}
 
 class _StubReceiveItemsRepository implements ReceiveItemsRepository {
   @override
@@ -220,11 +239,12 @@ void main() {
   });
 
   group('AuthGate, LoginScreen & RegisterScreen Widget Tests', () {
-    testWidgets('login student mengarahkan ke Beranda Mahasiswa', (tester) async {
+    testWidgets('login student mengarahkan ke Layar 07 Katalog Temuan', (tester) async {
       await tester.pumpWidget(
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
@@ -240,8 +260,9 @@ void main() {
       await tester.tap(find.text('Masuk'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beranda Mahasiswa'), findsOneWidget);
-      expect(find.text('Halo, Putu Evan Jagadish Satriana'), findsOneWidget);
+      expect(find.text('CampusLost'), findsOneWidget);
+      expect(find.text('Barangmu\nhilang?'), findsOneWidget);
+      expect(find.text('PE'), findsOneWidget);
     });
 
     testWidgets('login admin mengarahkan ke Area Petugas Pos', (tester) async {
@@ -249,6 +270,7 @@ void main() {
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
@@ -280,6 +302,7 @@ void main() {
         CampusLostApp(
           authRepository: FakeAuthRepository(),
           activityRepository: PreviewActivityRepository(),
+          catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
         ),
@@ -302,8 +325,9 @@ void main() {
       await tester.tap(find.text('Daftar'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beranda Mahasiswa'), findsOneWidget);
-      expect(find.text('Halo, Ayu Lestari'), findsOneWidget);
+      expect(find.text('CampusLost'), findsOneWidget);
+      expect(find.text('Barangmu\nhilang?'), findsOneWidget);
+      expect(find.text('AL'), findsOneWidget);
     });
   });
 }
