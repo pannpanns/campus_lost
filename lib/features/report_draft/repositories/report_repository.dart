@@ -53,11 +53,44 @@ class LostReportInput {
   final String? localPhotoPath;
 }
 
-/// Kontrak abstrak Lapor Kehilangan agar mudah diuji menggunakan Fake Repository.
+/// Payload input form Lapor Temuan (Layar 05) dengan ciri rahasia & foto asli privat.
+class FoundReportInput {
+  const FoundReportInput({
+    required this.clientDraftId,
+    required this.userId,
+    required this.category,
+    required this.title,
+    required this.publicDescription,
+    required this.secretClue,
+    required this.areaName,
+    required this.eventDate,
+    this.latitude,
+    this.longitude,
+    this.localPhotoPath,
+  });
+
+  final String clientDraftId;
+  final String userId;
+  final String category;
+  final String title;
+  final String publicDescription;
+  final String secretClue;
+  final String areaName;
+  final double? latitude;
+  final double? longitude;
+  final DateTime eventDate;
+  final String? localPhotoPath;
+}
+
+/// Kontrak abstrak Lapor Kehilangan & Lapor Temuan agar mudah diuji menggunakan Fake Repository.
 abstract class ReportRepository {
   Future<ReportModel> submitLostReport(LostReportInput input);
 
   Future<LocalDraftModel> saveLostDraft(LostReportInput input);
+
+  Future<ReportModel> submitFoundReport(FoundReportInput input);
+
+  Future<LocalDraftModel> saveFoundDraft(FoundReportInput input);
 }
 
 /// Implementasi nyata Lapor Kehilangan menggunakan Supabase (Storage + tabel `reports`)
@@ -209,6 +242,163 @@ class SupabaseReportRepository implements ReportRepository {
     } catch (_) {
       throw const ReportFailure(
         'Gagal menyimpan draf ke penyimpanan lokal perangkat.',
+      );
+    }
+  }
+
+  @override
+  Future<ReportModel> submitFoundReport(FoundReportInput input) async {
+    if (!SupabaseService.isInitialized) {
+      throw const ReportFailure(
+        'Konfigurasi Supabase belum diset. Jalankan aplikasi dengan '
+        '--dart-define=SUPABASE_URL=... dan --dart-define=SUPABASE_ANON_KEY=..., '
+        'atau simpan laporan ke draf lokal.',
+        isNetworkError: true,
+      );
+    }
+
+    final photoPath = input.localPhotoPath?.trim();
+    if (photoPath == null || photoPath.isEmpty) {
+      throw const ReportFailure('Foto asli barang temuan wajib dilampirkan.');
+    }
+
+    final photoFile = File(photoPath);
+    if (!photoFile.existsSync()) {
+      throw const ReportFailure(
+        'File foto asli tidak ditemukan di perangkat. Silakan ambil foto ulang.',
+      );
+    }
+
+    final client = SupabaseService.client;
+    try {
+      final ext = p.extension(photoFile.path).isNotEmpty
+          ? p.extension(photoFile.path)
+          : '.jpg';
+      // Wajib masuk bucket privat sejak awal: private-evidence/found/<user_id>/...
+      final storagePath = 'found/${input.userId.trim()}/${input.clientDraftId.trim()}$ext';
+      await client.storage.from(CampusConstants.privateEvidenceBucket).upload(
+            storagePath,
+            photoFile,
+            fileOptions: const FileOptions(upsert: true),
+          );
+
+      final reportId = await client.rpc(
+        'create_found_report_with_secret',
+        params: <String, dynamic>{
+          'p_client_draft_id': input.clientDraftId.trim(),
+          'p_category': input.category.trim(),
+          'p_title': input.title.trim(),
+          'p_public_description': input.publicDescription.trim(),
+          'p_area_name': input.areaName.trim(),
+          'p_latitude': input.latitude,
+          'p_longitude': input.longitude,
+          'p_event_date': _formatIsoDate(input.eventDate),
+          'p_secret_clue': input.secretClue.trim(),
+          'p_original_photo_url': storagePath,
+        },
+      ) as String;
+
+      await _markLocalDraftSentIfExists(input.clientDraftId);
+
+      final row = await client
+          .from('reports')
+          .select()
+          .eq('id', reportId)
+          .maybeSingle();
+
+      if (row != null) {
+        return ReportModel.fromJson(row);
+      }
+
+      return ReportModel(
+        id: reportId,
+        clientDraftId: input.clientDraftId.trim(),
+        userId: input.userId.trim(),
+        type: 'found',
+        category: input.category.trim(),
+        title: input.title.trim(),
+        publicDescription: input.publicDescription.trim(),
+        areaName: input.areaName.trim(),
+        latitude: input.latitude,
+        longitude: input.longitude,
+        eventDate: input.eventDate,
+        publicPhotoUrl: null,
+        status: 'pending_pos',
+      );
+    } on ReportFailure {
+      rethrow;
+    } on PostgrestException catch (e) {
+      if (_looksLikeNetworkError(e.message)) {
+        throw const ReportFailure(
+          'Koneksi ke server bermasalah. Laporan temuan & foto disimpan aman ke draf lokal.',
+          isNetworkError: true,
+        );
+      }
+      throw ReportFailure(
+        'Gagal menyimpan laporan temuan: ${e.message}',
+      );
+    } on StorageException catch (e) {
+      if (_looksLikeNetworkError(e.message)) {
+        throw const ReportFailure(
+          'Gagal mengunggah foto ke bucket privat karena koneksi terputus.',
+          isNetworkError: true,
+        );
+      }
+      throw ReportFailure('Gagal mengunggah foto asli temuan: ${e.message}');
+    } on SocketException {
+      throw const ReportFailure(
+        'Tidak ada koneksi internet. Laporan temuan disimpan aman ke draf lokal.',
+        isNetworkError: true,
+      );
+    } on TimeoutException {
+      throw const ReportFailure(
+        'Koneksi ke server habis waktu. Laporan temuan disimpan aman ke draf lokal.',
+        isNetworkError: true,
+      );
+    } catch (e) {
+      if (_looksLikeNetworkError(e.toString())) {
+        throw const ReportFailure(
+          'Koneksi internet terputus. Laporan temuan disimpan aman ke draf lokal.',
+          isNetworkError: true,
+        );
+      }
+      throw const ReportFailure(
+        'Terjadi kendala saat mengirim laporan temuan. Data diamankan ke draf lokal.',
+        isNetworkError: true,
+      );
+    }
+  }
+
+  @override
+  Future<LocalDraftModel> saveFoundDraft(FoundReportInput input) async {
+    try {
+      final db = await LocalDbService.instance.database;
+      final draft = LocalDraftModel(
+        clientDraftId: input.clientDraftId.trim(),
+        userId: input.userId.trim(),
+        type: 'found',
+        category: input.category.trim(),
+        title: input.title.trim(),
+        publicDescription: input.publicDescription.trim(),
+        secretClue: input.secretClue.trim(),
+        areaName: input.areaName.trim(),
+        latitude: input.latitude,
+        longitude: input.longitude,
+        eventDate: input.eventDate,
+        localPhotoPath: input.localPhotoPath,
+        syncStatus: 'draft',
+        updatedAt: DateTime.now(),
+      );
+
+      await db.insert(
+        LocalDbService.tableLocalDrafts,
+        draft.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      return draft;
+    } catch (_) {
+      throw const ReportFailure(
+        'Gagal menyimpan draf temuan ke penyimpanan lokal perangkat.',
       );
     }
   }

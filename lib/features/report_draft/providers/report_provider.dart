@@ -32,6 +32,7 @@ class ReportProvider extends ChangeNotifier {
   bool _isPickingPhoto = false;
   String? _errorMessage;
   bool _shouldOfferDraftSave = false;
+  bool _wasAutoSavedOffline = false;
   String? _locationNotice;
   double? _latitude;
   double? _longitude;
@@ -45,6 +46,7 @@ class ReportProvider extends ChangeNotifier {
   bool get isPickingPhoto => _isPickingPhoto;
   String? get errorMessage => _errorMessage;
   bool get shouldOfferDraftSave => _shouldOfferDraftSave;
+  bool get wasAutoSavedOffline => _wasAutoSavedOffline;
   String? get locationNotice => _locationNotice;
   double? get latitude => _latitude;
   double? get longitude => _longitude;
@@ -61,6 +63,7 @@ class ReportProvider extends ChangeNotifier {
     _isPickingPhoto = false;
     _errorMessage = null;
     _shouldOfferDraftSave = false;
+    _wasAutoSavedOffline = false;
     _locationNotice = null;
     _submittedReport = null;
     _savedDraft = null;
@@ -325,12 +328,217 @@ class ReportProvider extends ChangeNotifier {
     }
   }
 
+  /// Validasi input form Lapor Temuan (Layar 05): foto wajib + deskripsi publik & ciri rahasia terpisah.
+  String? validateFoundInputs({
+    required String userId,
+    required String category,
+    required String title,
+    required String publicDescription,
+    required String secretClue,
+    required String areaName,
+    required DateTime eventDate,
+    bool requirePhoto = true,
+  }) {
+    final baseError = validateLostInputs(
+      userId: userId,
+      category: category,
+      title: title,
+      publicDescription: publicDescription,
+      areaName: areaName,
+      eventDate: eventDate,
+    );
+    if (baseError != null) {
+      return baseError;
+    }
+
+    final cleanSecret = secretClue.trim();
+    if (cleanSecret.isEmpty) {
+      return 'Ciri rahasia wajib diisi untuk verifikasi pemilik.';
+    }
+    if (cleanSecret.length < 3) {
+      return 'Ciri rahasia minimal 3 karakter.';
+    }
+
+    if (requirePhoto && (_localPhotoPath == null || _localPhotoPath!.trim().isEmpty)) {
+      return 'Foto asli barang temuan wajib diambil atau dipilih.';
+    }
+
+    return null;
+  }
+
+  /// Mengirim laporan temuan (foto ke bucket privat + RPC atomik `create_found_report_with_secret`).
+  /// Jika koneksi mati saat kirim, otomatis menyimpan laporan & path foto ke SQLite atas `userId` aktif.
+  Future<bool> submitFoundReport({
+    required String userId,
+    required String category,
+    required String title,
+    required String publicDescription,
+    required String secretClue,
+    required String areaName,
+    required DateTime eventDate,
+  }) async {
+    if (_isSubmitting) {
+      return false;
+    }
+
+    final validationError = validateFoundInputs(
+      userId: userId,
+      category: category,
+      title: title,
+      publicDescription: publicDescription,
+      secretClue: secretClue,
+      areaName: areaName,
+      eventDate: eventDate,
+      requirePhoto: true,
+    );
+    if (validationError != null) {
+      _errorMessage = validationError;
+      _shouldOfferDraftSave = false;
+      _wasAutoSavedOffline = false;
+      notifyListeners();
+      return false;
+    }
+
+    _isSubmitting = true;
+    _errorMessage = null;
+    _shouldOfferDraftSave = false;
+    _wasAutoSavedOffline = false;
+    _submittedReport = null;
+    _savedDraft = null;
+    notifyListeners();
+
+    final input = FoundReportInput(
+      clientDraftId: _activeClientDraftId,
+      userId: userId.trim(),
+      category: category.trim(),
+      title: title.trim(),
+      publicDescription: publicDescription.trim(),
+      secretClue: secretClue.trim(),
+      areaName: areaName.trim(),
+      latitude: _latitude,
+      longitude: _longitude,
+      eventDate: eventDate,
+      localPhotoPath: _localPhotoPath,
+    );
+
+    try {
+      final report = await repository.submitFoundReport(input);
+      _submittedReport = report;
+      return true;
+    } on ReportFailure catch (e) {
+      if (e.isNetworkError) {
+        await _autoSaveFoundDraftOffline(input, e.message);
+      } else {
+        _errorMessage = e.message;
+      }
+      return false;
+    } catch (_) {
+      await _autoSaveFoundDraftOffline(
+        input,
+        'Koneksi terputus saat mengirim temuan.',
+      );
+      return false;
+    } finally {
+      _isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  /// Menyimpan laporan temuan secara manual ke draf SQLite per `user_id`.
+  Future<bool> saveFoundDraft({
+    required String userId,
+    required String category,
+    required String title,
+    required String publicDescription,
+    required String secretClue,
+    required String areaName,
+    required DateTime eventDate,
+  }) async {
+    if (_isSubmitting) {
+      return false;
+    }
+
+    final validationError = validateFoundInputs(
+      userId: userId,
+      category: category,
+      title: title,
+      publicDescription: publicDescription,
+      secretClue: secretClue,
+      areaName: areaName,
+      eventDate: eventDate,
+      requirePhoto: false,
+    );
+    if (validationError != null) {
+      _errorMessage = validationError;
+      _shouldOfferDraftSave = false;
+      _wasAutoSavedOffline = false;
+      notifyListeners();
+      return false;
+    }
+
+    _isSubmitting = true;
+    _errorMessage = null;
+    _shouldOfferDraftSave = false;
+    _wasAutoSavedOffline = false;
+    _submittedReport = null;
+    _savedDraft = null;
+    notifyListeners();
+
+    try {
+      final draft = await repository.saveFoundDraft(
+        FoundReportInput(
+          clientDraftId: _activeClientDraftId,
+          userId: userId.trim(),
+          category: category.trim(),
+          title: title.trim(),
+          publicDescription: publicDescription.trim(),
+          secretClue: secretClue.trim(),
+          areaName: areaName.trim(),
+          latitude: _latitude,
+          longitude: _longitude,
+          eventDate: eventDate,
+          localPhotoPath: _localPhotoPath,
+        ),
+      );
+      _savedDraft = draft;
+      return true;
+    } on ReportFailure catch (e) {
+      _errorMessage = e.message;
+      return false;
+    } catch (_) {
+      _errorMessage = 'Gagal menyimpan draf temuan lokal. Silakan coba lagi.';
+      return false;
+    } finally {
+      _isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _autoSaveFoundDraftOffline(
+    FoundReportInput input,
+    String baseMessage,
+  ) async {
+    try {
+      final draft = await repository.saveFoundDraft(input);
+      _savedDraft = draft;
+      _wasAutoSavedOffline = true;
+      _errorMessage =
+          '$baseMessage Data laporan, ciri rahasia, dan foto lokal sudah '
+          'disimpan otomatis ke Draf SQLite.';
+    } catch (_) {
+      _wasAutoSavedOffline = false;
+      _errorMessage =
+          '$baseMessage Gagal menyimpan otomatis ke SQLite — coba tekan Simpan draf.';
+    }
+  }
+
   void clearError() {
-    if (_errorMessage == null && !_shouldOfferDraftSave) {
+    if (_errorMessage == null && !_shouldOfferDraftSave && !_wasAutoSavedOffline) {
       return;
     }
     _errorMessage = null;
     _shouldOfferDraftSave = false;
+    _wasAutoSavedOffline = false;
     notifyListeners();
   }
 }
