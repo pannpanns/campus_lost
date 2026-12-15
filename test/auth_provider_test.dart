@@ -18,6 +18,9 @@ class _StubCatalogRepository implements CatalogRepository {
     String? areaName,
   }) async =>
       <ReportModel>[];
+
+  @override
+  Future<ReportModel?> fetchPublishedItemById(String reportId) async => null;
 }
 
 class _StubReceiveItemsRepository implements ReceiveItemsRepository {
