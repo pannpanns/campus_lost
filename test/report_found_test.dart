@@ -233,9 +233,14 @@ void main() {
           repository: repo,
           mediaService: FakeMediaService(tempPhotoFile),
         );
-        await provider.pickPhoto(ImageSource.camera);
 
         await tester.pumpWidget(buildTestScreen(provider));
+        await tester.pumpAndSettle();
+
+        // Ambil foto melalui kartu Foto asli agar tidak ter-reset oleh startNewSession.
+        await tester.tap(find.text('Ambil / pilih foto'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ambil dari Kamera'));
         await tester.pumpAndSettle();
 
         final fields = find.byType(TextFormField);
