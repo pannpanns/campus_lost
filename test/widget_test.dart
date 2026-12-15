@@ -1,12 +1,19 @@
 import 'package:campus_lost/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() {
-  testWidgets('CampusLostApp menampilkan layar fondasi T00', (tester) async {
-    await tester.pumpWidget(const CampusLostApp());
+import 'auth_provider_test.dart';
 
-    expect(find.text('CampusLost'), findsOneWidget);
-    expect(find.text('Fondasi T00 Siap Digunakan'), findsOneWidget);
-    expect(find.text('Putu Evan Jagadish Satriana'), findsOneWidget);
+void main() {
+  testWidgets('CampusLostApp menampilkan Layar 01 (Masuk) saat belum login', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      CampusLostApp(authRepository: FakeAuthRepository()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Selamat datang!'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.text('Belum punya akun? Daftar'), findsOneWidget);
   });
 }

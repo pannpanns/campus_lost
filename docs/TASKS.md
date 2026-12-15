@@ -30,7 +30,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 1 — Akun & Aktivitas Pengguna (`lib/features/auth_activity/`)
 **PIC:** Putu Evan Jagadish Satriana (`2415051069`)
 
-- [ ] **T01 — Layar 01: Masuk (Login) & Role Routing**
+- [x] **T01 — Layar 01: Masuk (Login) & Role Routing**
   * **Target:** `auth_repository.dart`, `auth_provider.dart`, `login_screen.dart`
   * **Kriteria Uji:** Menolak email/password kosong atau spasi; salah kredensial tampilkan pesan error jelas; login `student` masuk Shell Mahasiswa dan `admin` masuk Shell Petugas Pos.
 - [ ] **T02 — Layar 02: Daftar Mahasiswa**
