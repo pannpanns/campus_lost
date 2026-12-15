@@ -94,7 +94,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
   * **PIC:** I Putu Agus Martha Jaya (`2415051097`)
   * **Target:** `receive_items_screen.dart` + method penerimaan fisik & moderasi di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan antrean temuan `pending_pos` dan `received`, ciri rahasia, dan foto asli penemu (via *signed URL* dari `private-evidence`); admin dapat mencatat barang fisik diterima terlebih dahulu (`pending_pos` → `received`), lalu menyunting deskripsi publik, menyembunyikan foto penemu, atau menyalin/mengunggah foto aman pilihan admin ke `public-item-photos` sebelum menerbitkan (`published`) atau menolak (`rejected`).
-- [ ] **T14 — Layar 14: Pemeriksaan Klaim (Admin)**
+- [x] **T14 — Layar 14: Pemeriksaan Klaim (Admin)**
   * **PIC:** I Putu Anggara Rega Daffiary (`2415051020`)
   * **Target:** `review_claims_screen.dart` + method review klaim di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan perbandingan jawaban awal + bukti susulan + foto bukti privat (*signed URL* dari `private-evidence`) vs ciri rahasia penemu; admin dapat memanggil RPC `approve_claim_exclusively` (menghasilkan `pickup_code` & menolak klaim lain), meminta bukti tambahan **maks. 1 kali** lewat RPC `request_more_claim_proof`, atau menolak dengan alasan.

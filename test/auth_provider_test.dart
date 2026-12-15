@@ -3,6 +3,7 @@ import 'package:campus_lost/core/models/report_model.dart';
 import 'package:campus_lost/core/models/user_profile.dart';
 import 'package:campus_lost/features/admin_ops/repositories/handover_repository.dart';
 import 'package:campus_lost/features/admin_ops/repositories/receive_items_repository.dart';
+import 'package:campus_lost/features/admin_ops/repositories/review_claims_repository.dart';
 import 'package:campus_lost/features/auth_activity/providers/auth_provider.dart';
 import 'package:campus_lost/features/auth_activity/repositories/activity_repository.dart';
 import 'package:campus_lost/features/auth_activity/repositories/auth_repository.dart';
@@ -46,6 +47,31 @@ class _StubReceiveItemsRepository implements ReceiveItemsRepository {
   @override
   Future<void> rejectItem({
     required String reportId,
+    required String reason,
+  }) async {}
+}
+
+class _StubReviewClaimsRepository implements ReviewClaimsRepository {
+  @override
+  Future<List<ReviewClaimItem>> fetchReviewQueue() async =>
+      <ReviewClaimItem>[];
+
+  @override
+  Future<String> approveClaimExclusively({
+    required String claimId,
+    String? adminNote,
+  }) async =>
+      'CL-TEST01';
+
+  @override
+  Future<void> requestMoreProof({
+    required String claimId,
+    required String adminNote,
+  }) async {}
+
+  @override
+  Future<void> rejectClaim({
+    required String claimId,
     required String reason,
   }) async {}
 }
@@ -247,6 +273,7 @@ void main() {
           catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
+          reviewClaimsRepository: _StubReviewClaimsRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -273,6 +300,7 @@ void main() {
           catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
+          reviewClaimsRepository: _StubReviewClaimsRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -305,6 +333,7 @@ void main() {
           catalogRepository: _StubCatalogRepository(),
           handoverRepository: PreviewHandoverRepository(),
           receiveItemsRepository: _StubReceiveItemsRepository(),
+          reviewClaimsRepository: _StubReviewClaimsRepository(),
         ),
       );
       await tester.pumpAndSettle();

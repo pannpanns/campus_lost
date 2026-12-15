@@ -7,15 +7,16 @@ import 'core/models/user_profile.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/loading_view.dart';
 import 'core/widgets/orbit_admin_nav.dart';
-import 'core/widgets/orbit_staff_header.dart';
 import 'core/widgets/orbit_student_nav.dart';
-import 'core/widgets/status_badge.dart';
 import 'features/admin_ops/providers/handover_provider.dart';
 import 'features/admin_ops/providers/receive_items_provider.dart';
+import 'features/admin_ops/providers/review_claims_provider.dart';
 import 'features/admin_ops/repositories/handover_repository.dart';
 import 'features/admin_ops/repositories/receive_items_repository.dart';
+import 'features/admin_ops/repositories/review_claims_repository.dart';
 import 'features/admin_ops/screens/handover_screen.dart';
 import 'features/admin_ops/screens/receive_items_screen.dart';
+import 'features/admin_ops/screens/review_claims_screen.dart';
 import 'features/auth_activity/providers/activity_provider.dart';
 import 'features/auth_activity/providers/auth_provider.dart';
 import 'features/auth_activity/repositories/activity_repository.dart';
@@ -50,6 +51,7 @@ class CampusLostApp extends StatelessWidget {
     this.claimRepository,
     this.handoverRepository,
     this.receiveItemsRepository,
+    this.reviewClaimsRepository,
     this.reportRepository,
     this.draftRepository,
   });
@@ -61,6 +63,7 @@ class CampusLostApp extends StatelessWidget {
   final ClaimRepository? claimRepository;
   final HandoverRepository? handoverRepository;
   final ReceiveItemsRepository? receiveItemsRepository;
+  final ReviewClaimsRepository? reviewClaimsRepository;
   final ReportRepository? reportRepository;
   final DraftRepository? draftRepository;
 
@@ -73,6 +76,8 @@ class CampusLostApp extends StatelessWidget {
     final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
     final receiveRepo =
         receiveItemsRepository ?? const SupabaseReceiveItemsRepository();
+    final reviewRepo =
+        reviewClaimsRepository ?? const SupabaseReviewClaimsRepository();
     final repRepo = reportRepository ?? const SupabaseReportRepository();
     final drRepo = draftRepository ?? const SupabaseDraftRepository();
 
@@ -98,6 +103,9 @@ class CampusLostApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ReceiveItemsProvider>(
           create: (_) => ReceiveItemsProvider(repository: receiveRepo),
+        ),
+        ChangeNotifierProvider<ReviewClaimsProvider>(
+          create: (_) => ReviewClaimsProvider(repository: reviewRepo),
         ),
         ChangeNotifierProvider<ReportProvider>(
           create: (_) => ReportProvider(repository: repRepo),
@@ -517,12 +525,9 @@ class _AdminRoleShellState extends State<AdminRoleShell> {
             isPreviewMode: widget.isPreviewMode,
             onLogout: logoutCallback,
           ),
-          _buildAdminPlaceholder(
-            title: 'Pemeriksaan klaim',
-            heading: 'Antrean Pemeriksaan Klaim',
-            description:
-                'Layar 14 (Pemeriksaan Klaim & Perbandingan Ciri Rahasia) '
-                'dikerjakan pada T14.',
+          ReviewClaimsScreen(
+            adminProfile: widget.profile,
+            isPreviewMode: widget.isPreviewMode,
             onLogout: logoutCallback,
           ),
           HandoverScreen(
@@ -539,57 +544,6 @@ class _AdminRoleShellState extends State<AdminRoleShell> {
             _currentIndex = index;
           });
         },
-      ),
-    );
-  }
-
-  Widget _buildAdminPlaceholder({
-    required String title,
-    required String heading,
-    required String description,
-    required VoidCallback onLogout,
-  }) {
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.only(bottom: 96),
-        children: <Widget>[
-          OrbitStaffHeader(
-            title: title,
-            onProfileTap: onLogout,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    const StatusBadge(status: 'received'),
-                    const SizedBox(height: 12),
-                    Text(
-                      heading,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      description,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppTheme.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
