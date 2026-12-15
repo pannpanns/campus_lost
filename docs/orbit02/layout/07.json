@@ -1,0 +1,1015 @@
+[
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 30.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 30.0,
+    "x": 20.0,
+    "y": 51.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 18.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 18.0,
+    "x": 26.0,
+    "y": 57.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 10.0,
+    "x": 30.0,
+    "y": 61.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FF9366",
+        "type": "solid"
+      }
+    ],
+    "height": 9.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 9.0,
+    "x": 41.0,
+    "y": 51.0
+  },
+  {
+    "characters": "CampusLost",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 19.0,
+    "fontWeight": 700,
+    "height": 23.0,
+    "name": "CampusLost",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 117.0,
+    "x": 58.0,
+    "y": 54.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFDECA",
+        "type": "solid"
+      }
+    ],
+    "height": 40.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 40.0,
+    "x": 328.0,
+    "y": 47.0
+  },
+  {
+    "characters": "AL",
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 700,
+    "height": 16.0,
+    "name": "AL",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 40.0,
+    "x": 328.0,
+    "y": 59.0
+  },
+  {
+    "cornerRadius": 28.0,
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 176.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 354.0,
+    "x": 18.0,
+    "y": 108.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#416BFF",
+        "type": "solid"
+      }
+    ],
+    "height": 109.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 109.0,
+    "x": 248.0,
+    "y": 124.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 100.48,
+    "name": "Maskot Orbit",
+    "type": "VECTOR",
+    "width": 110.0,
+    "x": 247.0,
+    "y": 141.78
+  },
+  {
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 38.32,
+    "name": "Visor",
+    "type": "VECTOR",
+    "width": 62.72,
+    "x": 266.39,
+    "y": 160.82
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 7.0,
+    "x": 279.0,
+    "y": 172.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 7.0,
+    "x": 302.0,
+    "y": 172.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FF9366",
+        "type": "solid"
+      }
+    ],
+    "height": 21.33,
+    "name": "Topi",
+    "type": "VECTOR",
+    "width": 86.19,
+    "x": 236.81,
+    "y": 136.67
+  },
+  {
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 42.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 42.0,
+    "x": 250.0,
+    "y": 193.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#BBDBFF",
+        "type": "solid"
+      }
+    ],
+    "height": 32.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 32.0,
+    "x": 255.0,
+    "y": 198.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "height": 31.69,
+    "name": "Pegangan",
+    "type": "VECTOR",
+    "width": 27.0,
+    "x": 236.0,
+    "y": 227.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 16.0,
+    "x": 245.0,
+    "y": 221.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "height": 22.0,
+    "name": "Kilau",
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 339.0,
+    "y": 141.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 22.0,
+    "name": "Kilau",
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 217.0,
+    "y": 162.0
+  },
+  {
+    "characters": "Barangmu",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 26.0,
+    "fontWeight": 700,
+    "height": 31.0,
+    "name": "Barangmu",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 131.0,
+    "x": 37.0,
+    "y": 131.0
+  },
+  {
+    "characters": "hilang?",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 26.0,
+    "fontWeight": 700,
+    "height": 31.0,
+    "name": "hilang?",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 93.0,
+    "x": 37.0,
+    "y": 161.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 43.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 155.0,
+    "x": 37.0,
+    "y": 214.0
+  },
+  {
+    "characters": "Buat laporan",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 700,
+    "height": 16.0,
+    "name": "Buat laporan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 81.0,
+    "x": 53.0,
+    "y": 228.0
+  },
+  {
+    "height": 14.0,
+    "name": "arrowRight",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 14.0,
+    "x": 162.0,
+    "y": 229.0
+  },
+  {
+    "cornerRadius": 24.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 49.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 297.0,
+    "x": 18.0,
+    "y": 301.0
+  },
+  {
+    "height": 19.0,
+    "name": "search",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 19.0,
+    "x": 37.0,
+    "y": 316.0
+  },
+  {
+    "characters": "Cari barang atau lokasi",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Cari barang atau lokasi",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 153.0,
+    "x": 70.0,
+    "y": 317.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 49.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 49.0,
+    "x": 323.0,
+    "y": 301.0
+  },
+  {
+    "height": 16.0,
+    "name": "filter",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 20.0,
+    "x": 337.0,
+    "y": 318.0
+  },
+  {
+    "characters": "Baru ditemukan",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 21.0,
+    "fontWeight": 700,
+    "height": 25.0,
+    "name": "Baru ditemukan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 162.0,
+    "x": 20.0,
+    "y": 379.0
+  },
+  {
+    "characters": "Filter area",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Filter area",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 63.0,
+    "x": 303.0,
+    "y": 386.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 205.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 171.0,
+    "x": 18.0,
+    "y": 422.0
+  },
+  {
+    "cornerRadius": 18.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 132.0,
+    "name": "Foto Kunci motor",
+    "type": "FRAME",
+    "width": 159.0,
+    "x": 24.0,
+    "y": 428.0
+  },
+  {
+    "characters": "Kunci motor",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 700,
+    "height": 18.0,
+    "name": "Kunci motor",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 89.0,
+    "x": 31.0,
+    "y": 571.0
+  },
+  {
+    "characters": "Perpustakaan · 11 Des",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 400,
+    "height": 15.0,
+    "name": "Perpustakaan · 11 Des",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 124.0,
+    "x": 31.0,
+    "y": 597.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 205.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 171.0,
+    "x": 201.0,
+    "y": 422.0
+  },
+  {
+    "cornerRadius": 18.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 132.0,
+    "name": "Foto Earbuds putih",
+    "type": "FRAME",
+    "width": 159.0,
+    "x": 207.0,
+    "y": 428.0
+  },
+  {
+    "characters": "Earbuds putih",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 700,
+    "height": 18.0,
+    "name": "Earbuds putih",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 103.0,
+    "x": 214.0,
+    "y": 571.0
+  },
+  {
+    "characters": "Kantin FTK · 11 Des",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 400,
+    "height": 15.0,
+    "name": "Kantin FTK · 11 Des",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 108.0,
+    "x": 214.0,
+    "y": 597.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 83.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 354.0,
+    "x": 18.0,
+    "y": 640.0
+  },
+  {
+    "cornerRadius": 18.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 69.0,
+    "name": "Foto Tumbler kuning",
+    "type": "FRAME",
+    "width": 69.0,
+    "x": 25.0,
+    "y": 647.0
+  },
+  {
+    "characters": "Tumbler kuning",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "Tumbler kuning",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 122.0,
+    "x": 109.0,
+    "y": 656.0
+  },
+  {
+    "characters": "Lapangan · 10 Des",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 400,
+    "height": 16.0,
+    "name": "Lapangan · 10 Des",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 113.0,
+    "x": 109.0,
+    "y": 684.0
+  },
+  {
+    "height": 12.0,
+    "name": "chevronRight",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 6.0,
+    "x": 342.0,
+    "y": 674.0
+  },
+  {
+    "cornerRadius": 28.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 95.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 390.0,
+    "x": 0.0,
+    "y": 758.0
+  },
+  {
+    "cornerRadius": 15.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 31.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 52.0,
+    "x": 42.0,
+    "y": 766.0
+  },
+  {
+    "height": 18.0,
+    "name": "grid",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 18.0,
+    "x": 59.0,
+    "y": 772.0
+  },
+  {
+    "characters": "Katalog",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 700,
+    "height": 15.0,
+    "name": "Katalog",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 122.0,
+    "x": 7.0,
+    "y": 800.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#F5F7FC",
+        "type": "solid"
+      }
+    ],
+    "height": 66.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 66.0,
+    "x": 162.0,
+    "y": 734.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 54.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 54.0,
+    "x": 168.0,
+    "y": 740.0
+  },
+  {
+    "height": 14.0,
+    "name": "plus",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 14.0,
+    "x": 188.0,
+    "y": 760.0
+  },
+  {
+    "characters": "Lapor",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 500,
+    "height": 15.0,
+    "name": "Lapor",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 122.0,
+    "x": 134.0,
+    "y": 800.0
+  },
+  {
+    "height": 18.0,
+    "name": "history",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 17.92,
+    "x": 313.0,
+    "y": 772.24
+  },
+  {
+    "characters": "Aktivitas",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 500,
+    "height": 15.0,
+    "name": "Aktivitas",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 122.0,
+    "x": 261.0,
+    "y": 800.0
+  },
+  {
+    "characters": "09:41",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "09:41",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 35.0,
+    "x": 24.0,
+    "y": 13.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 303.0,
+    "y": 22.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 6.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 307.0,
+    "y": 20.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 8.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 311.0,
+    "y": 18.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 315.0,
+    "y": 16.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 12.0,
+    "name": "Illustration",
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 325.0,
+    "y": 14.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 20.0,
+    "x": 347.0,
+    "y": 16.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 2.0,
+    "x": 368.0,
+    "y": 19.0
+  },
+  {
+    "cornerRadius": 2.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 106.0,
+    "x": 142.0,
+    "y": 832.0
+  }
+]

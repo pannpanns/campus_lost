@@ -1,0 +1,619 @@
+[
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 42.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 42.0,
+    "x": 18.0,
+    "y": 45.0
+  },
+  {
+    "height": 16.0,
+    "name": "back",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 17.0,
+    "x": 31.0,
+    "y": 58.0
+  },
+  {
+    "characters": "Buat akun",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 20.0,
+    "fontWeight": 700,
+    "height": 24.0,
+    "name": "Buat akun",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 98.0,
+    "x": 74.0,
+    "y": 54.0
+  },
+  {
+    "characters": "Lengkapi identitas sesuai KTM kamu.",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Lengkapi identitas sesuai KTM kamu.",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 247.0,
+    "x": 22.0,
+    "y": 113.0
+  },
+  {
+    "characters": "Nama lengkap",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Nama lengkap",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 90.0,
+    "x": 23.0,
+    "y": 162.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Nama lengkap",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 185.0
+  },
+  {
+    "characters": "Ayu Lestari",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Ayu Lestari",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 79.0,
+    "x": 36.0,
+    "y": 200.0
+  },
+  {
+    "characters": "NIM",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "NIM",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 26.0,
+    "x": 23.0,
+    "y": 253.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "NIM",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 276.0
+  },
+  {
+    "characters": "2415051001",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "2415051001",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 83.0,
+    "x": 36.0,
+    "y": 291.0
+  },
+  {
+    "characters": "Fakultas",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Fakultas",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 54.0,
+    "x": 23.0,
+    "y": 344.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Fakultas",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 367.0
+  },
+  {
+    "characters": "Teknik dan Kejuruan",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Teknik dan Kejuruan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 144.0,
+    "x": 36.0,
+    "y": 382.0
+  },
+  {
+    "height": 6.0,
+    "name": "chevronDown",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 12.0,
+    "x": 337.0,
+    "y": 389.0
+  },
+  {
+    "characters": "Program studi",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Program studi",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 89.0,
+    "x": 23.0,
+    "y": 435.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Program studi",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 458.0
+  },
+  {
+    "characters": "Pendidikan Teknik Informatika",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Pendidikan Teknik Informatika",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 213.0,
+    "x": 36.0,
+    "y": 473.0
+  },
+  {
+    "height": 6.0,
+    "name": "chevronDown",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 12.0,
+    "x": 337.0,
+    "y": 480.0
+  },
+  {
+    "characters": "Email",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Email",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 34.0,
+    "x": 23.0,
+    "y": 526.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Email",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 549.0
+  },
+  {
+    "characters": "ayu@example.com",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "ayu@example.com",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 135.0,
+    "x": 36.0,
+    "y": 564.0
+  },
+  {
+    "height": 16.0,
+    "name": "mail",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 20.0,
+    "x": 333.0,
+    "y": 566.0
+  },
+  {
+    "characters": "Kata sandi",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Kata sandi",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 67.0,
+    "x": 23.0,
+    "y": 617.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Kata sandi",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 640.0
+  },
+  {
+    "characters": "••••••••••",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "••••••••••",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 85.0,
+    "x": 36.0,
+    "y": 655.0
+  },
+  {
+    "height": 22.0,
+    "name": "eyeOff",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 332.0,
+    "y": 654.0
+  },
+  {
+    "cornerRadius": 26.0,
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 52.0,
+    "name": "Daftar",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 749.0
+  },
+  {
+    "characters": "Daftar",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 600,
+    "height": 18.0,
+    "name": "Daftar",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 358.0,
+    "x": 16.0,
+    "y": 765.0
+  },
+  {
+    "characters": "09:41",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "09:41",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 35.0,
+    "x": 24.0,
+    "y": 13.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 303.0,
+    "y": 22.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 6.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 307.0,
+    "y": 20.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 8.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 311.0,
+    "y": 18.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 315.0,
+    "y": 16.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 12.0,
+    "name": "Illustration",
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 325.0,
+    "y": 14.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 20.0,
+    "x": 347.0,
+    "y": 16.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 2.0,
+    "x": 368.0,
+    "y": 19.0
+  },
+  {
+    "cornerRadius": 2.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 106.0,
+    "x": 142.0,
+    "y": 832.0
+  }
+]

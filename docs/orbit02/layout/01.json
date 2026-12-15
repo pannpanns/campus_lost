@@ -1,0 +1,641 @@
+[
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 30.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 30.0,
+    "x": 115.0,
+    "y": 58.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 18.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 18.0,
+    "x": 121.0,
+    "y": 64.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 10.0,
+    "x": 125.0,
+    "y": 68.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FF9366",
+        "type": "solid"
+      }
+    ],
+    "height": 9.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 9.0,
+    "x": 136.0,
+    "y": 58.0
+  },
+  {
+    "characters": "CampusLost",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 19.0,
+    "fontWeight": 700,
+    "height": 23.0,
+    "name": "CampusLost",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 117.0,
+    "x": 153.0,
+    "y": 61.0
+  },
+  {
+    "cornerRadius": 30.0,
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 204.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 116.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#426CFF",
+        "type": "solid"
+      }
+    ],
+    "height": 156.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 156.0,
+    "x": 118.0,
+    "y": 139.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 100.48,
+    "name": "Maskot Orbit",
+    "type": "VECTOR",
+    "width": 110.0,
+    "x": 146.0,
+    "y": 161.78
+  },
+  {
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 38.32,
+    "name": "Visor",
+    "type": "VECTOR",
+    "width": 62.72,
+    "x": 165.39,
+    "y": 180.82
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 7.0,
+    "x": 178.0,
+    "y": 192.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 7.0,
+    "x": 201.0,
+    "y": 192.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FF9366",
+        "type": "solid"
+      }
+    ],
+    "height": 21.33,
+    "name": "Topi",
+    "type": "VECTOR",
+    "width": 86.19,
+    "x": 135.81,
+    "y": 156.67
+  },
+  {
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 42.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 42.0,
+    "x": 149.0,
+    "y": 213.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#BBDBFF",
+        "type": "solid"
+      }
+    ],
+    "height": 32.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 32.0,
+    "x": 154.0,
+    "y": 218.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "height": 31.69,
+    "name": "Pegangan",
+    "type": "VECTOR",
+    "width": 27.0,
+    "x": 135.0,
+    "y": 247.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 16.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 16.0,
+    "x": 144.0,
+    "y": 241.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "height": 22.0,
+    "name": "Kilau",
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 238.0,
+    "y": 161.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "height": 22.0,
+    "name": "Kilau",
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 68.0,
+    "y": 186.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 22.0,
+    "name": "Kilau",
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 281.0,
+    "y": 246.0
+  },
+  {
+    "characters": "Selamat datang!",
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 30.0,
+    "fontWeight": 700,
+    "height": 36.0,
+    "name": "Selamat datang!",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 239.0,
+    "x": 21.0,
+    "y": 357.0
+  },
+  {
+    "characters": "Masuk dengan akun CampusLost kamu.",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 400,
+    "height": 18.0,
+    "name": "Masuk dengan akun CampusLost kamu.",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 284.0,
+    "x": 22.0,
+    "y": 403.0
+  },
+  {
+    "characters": "Email",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Email",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 34.0,
+    "x": 23.0,
+    "y": 458.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Email",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 481.0
+  },
+  {
+    "characters": "ayu@example.com",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "ayu@example.com",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 135.0,
+    "x": 36.0,
+    "y": 496.0
+  },
+  {
+    "height": 16.0,
+    "name": "mail",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 20.0,
+    "x": 333.0,
+    "y": 498.0
+  },
+  {
+    "characters": "Kata sandi",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Kata sandi",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 67.0,
+    "x": 23.0,
+    "y": 558.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Kata sandi",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 581.0
+  },
+  {
+    "characters": "••••••••••",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "••••••••••",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 85.0,
+    "x": 36.0,
+    "y": 596.0
+  },
+  {
+    "height": 22.0,
+    "name": "eyeOff",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 22.0,
+    "x": 332.0,
+    "y": 595.0
+  },
+  {
+    "cornerRadius": 26.0,
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 52.0,
+    "name": "Masuk",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 679.0
+  },
+  {
+    "characters": "Masuk",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 600,
+    "height": 18.0,
+    "name": "Masuk",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 358.0,
+    "x": 16.0,
+    "y": 695.0
+  },
+  {
+    "characters": "Belum punya akun? Daftar",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "Belum punya akun? Daftar",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 358.0,
+    "x": 16.0,
+    "y": 764.0
+  },
+  {
+    "characters": "09:41",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "09:41",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 35.0,
+    "x": 24.0,
+    "y": 13.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 303.0,
+    "y": 22.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 6.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 307.0,
+    "y": 20.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 8.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 311.0,
+    "y": 18.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 315.0,
+    "y": 16.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 12.0,
+    "name": "Illustration",
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 325.0,
+    "y": 14.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 20.0,
+    "x": 347.0,
+    "y": 16.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 2.0,
+    "x": 368.0,
+    "y": 19.0
+  },
+  {
+    "cornerRadius": 2.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 106.0,
+    "x": 142.0,
+    "y": 832.0
+  }
+]

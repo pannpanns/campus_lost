@@ -1,0 +1,725 @@
+[
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 42.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 42.0,
+    "x": 18.0,
+    "y": 45.0
+  },
+  {
+    "height": 16.0,
+    "name": "back",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 17.0,
+    "x": 31.0,
+    "y": 58.0
+  },
+  {
+    "characters": "Lapor temuan",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 20.0,
+    "fontWeight": 700,
+    "height": 24.0,
+    "name": "Lapor temuan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 135.0,
+    "x": 74.0,
+    "y": 54.0
+  },
+  {
+    "cornerRadius": 22.0,
+    "fills": [
+      {
+        "color": "#111B39",
+        "type": "solid"
+      }
+    ],
+    "height": 120.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 107.0
+  },
+  {
+    "cornerRadius": 18.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 100.0,
+    "name": "Foto Kunci motor",
+    "type": "FRAME",
+    "width": 100.0,
+    "x": 30.0,
+    "y": 117.0
+  },
+  {
+    "characters": "Foto asli",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "Foto asli",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 65.0,
+    "x": 147.0,
+    "y": 128.0
+  },
+  {
+    "characters": "Hanya untuk petugas",
+    "fills": [
+      {
+        "color": "#C3D2FF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Hanya untuk petugas",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 141.0,
+    "x": 147.0,
+    "y": 155.0
+  },
+  {
+    "characters": "Ganti foto",
+    "fills": [
+      {
+        "color": "#FFD355",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "Ganti foto",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 67.0,
+    "x": 147.0,
+    "y": 187.0
+  },
+  {
+    "characters": "Nama barang",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Nama barang",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 85.0,
+    "x": 23.0,
+    "y": 246.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Nama barang",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 269.0
+  },
+  {
+    "characters": "Kunci motor",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Kunci motor",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 86.0,
+    "x": 36.0,
+    "y": 284.0
+  },
+  {
+    "characters": "Kategori",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 600,
+    "height": 15.0,
+    "name": "Kategori",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 50.0,
+    "x": 20.0,
+    "y": 337.0
+  },
+  {
+    "cornerRadius": 15.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 49.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 144.0,
+    "x": 20.0,
+    "y": 360.0
+  },
+  {
+    "characters": "Kunci",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 500,
+    "height": 17.0,
+    "name": "Kunci",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 37.0,
+    "x": 33.0,
+    "y": 375.0
+  },
+  {
+    "height": 6.0,
+    "name": "chevronDown",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 12.0,
+    "x": 134.0,
+    "y": 381.0
+  },
+  {
+    "characters": "Tanggal temuan",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 12.0,
+    "fontWeight": 600,
+    "height": 15.0,
+    "name": "Tanggal temuan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 93.0,
+    "x": 176.0,
+    "y": 337.0
+  },
+  {
+    "cornerRadius": 15.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 49.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 194.0,
+    "x": 176.0,
+    "y": 360.0
+  },
+  {
+    "characters": "11 Des 2026",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 500,
+    "height": 17.0,
+    "name": "11 Des 2026",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 80.0,
+    "x": 189.0,
+    "y": 375.0
+  },
+  {
+    "height": 19.0,
+    "name": "cal",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 338.0,
+    "y": 374.0
+  },
+  {
+    "characters": "Lokasi temuan",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Lokasi temuan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 92.0,
+    "x": 23.0,
+    "y": 427.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Lokasi temuan",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 450.0
+  },
+  {
+    "characters": "Perpustakaan",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Perpustakaan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 98.0,
+    "x": 36.0,
+    "y": 465.0
+  },
+  {
+    "height": 6.0,
+    "name": "chevronDown",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 12.0,
+    "x": 337.0,
+    "y": 472.0
+  },
+  {
+    "characters": "Gunakan GPS",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 700,
+    "height": 16.0,
+    "name": "Gunakan GPS",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 87.0,
+    "x": 279.0,
+    "y": 427.0
+  },
+  {
+    "characters": "Deskripsi publik",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "Deskripsi publik",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 101.0,
+    "x": 23.0,
+    "y": 517.0
+  },
+  {
+    "cornerRadius": 16.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 50.0,
+    "name": "Deskripsi publik",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 540.0
+  },
+  {
+    "characters": "Kunci hitam dengan tali kain oranye.",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 500,
+    "height": 18.0,
+    "name": "Kunci hitam dengan tali kain oranye.",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 256.0,
+    "x": 36.0,
+    "y": 555.0
+  },
+  {
+    "cornerRadius": 18.0,
+    "fills": [
+      {
+        "color": "#E7EFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 80.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 605.0
+  },
+  {
+    "height": 20.0,
+    "name": "lock",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 18.0,
+    "x": 37.0,
+    "y": 621.0
+  },
+  {
+    "characters": "Ciri rahasia",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 700,
+    "height": 17.0,
+    "name": "Ciri rahasia",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 78.0,
+    "x": 69.0,
+    "y": 622.0
+  },
+  {
+    "characters": "Ada inisial AL di balik tali.",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Ada inisial AL di balik tali.",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 167.0,
+    "x": 36.0,
+    "y": 652.0
+  },
+  {
+    "cornerRadius": 26.0,
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 52.0,
+    "name": "Kirim laporan",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 710.0
+  },
+  {
+    "characters": "Kirim laporan",
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 600,
+    "height": 18.0,
+    "name": "Kirim laporan",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 358.0,
+    "x": 16.0,
+    "y": 726.0
+  },
+  {
+    "characters": "Simpan draf",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "Simpan draf",
+    "textAlign": "center",
+    "type": "TEXT",
+    "width": 358.0,
+    "x": 16.0,
+    "y": 780.0
+  },
+  {
+    "characters": "09:41",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "09:41",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 35.0,
+    "x": 24.0,
+    "y": 13.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 303.0,
+    "y": 22.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 6.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 307.0,
+    "y": 20.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 8.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 311.0,
+    "y": 18.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 315.0,
+    "y": 16.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 12.0,
+    "name": "Illustration",
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 325.0,
+    "y": 14.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 20.0,
+    "x": 347.0,
+    "y": 16.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 2.0,
+    "x": 368.0,
+    "y": 19.0
+  },
+  {
+    "cornerRadius": 2.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 106.0,
+    "x": 142.0,
+    "y": 832.0
+  }
+]

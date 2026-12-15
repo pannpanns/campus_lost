@@ -1,0 +1,570 @@
+[
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 42.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 42.0,
+    "x": 18.0,
+    "y": 45.0
+  },
+  {
+    "height": 16.0,
+    "name": "back",
+    "strokeWeight": 1.8,
+    "strokes": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "type": "VECTOR",
+    "width": 17.0,
+    "x": 31.0,
+    "y": 58.0
+  },
+  {
+    "characters": "Tentang tim",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 20.0,
+    "fontWeight": 700,
+    "height": 24.0,
+    "name": "Tentang tim",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 117.0,
+    "x": 74.0,
+    "y": 54.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 30.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 30.0,
+    "x": 20.0,
+    "y": 126.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 18.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 18.0,
+    "x": 26.0,
+    "y": 132.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 10.0,
+    "x": 30.0,
+    "y": 136.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#FF9366",
+        "type": "solid"
+      }
+    ],
+    "height": 9.0,
+    "name": "Circle",
+    "type": "ELLIPSE",
+    "width": 9.0,
+    "x": 41.0,
+    "y": 126.0
+  },
+  {
+    "characters": "CampusLost",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 19.0,
+    "fontWeight": 700,
+    "height": 23.0,
+    "name": "CampusLost",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 117.0,
+    "x": 58.0,
+    "y": 129.0
+  },
+  {
+    "characters": "Pemrograman Mobile  ·  Undiksha",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 15.0,
+    "fontWeight": 400,
+    "height": 18.0,
+    "name": "Pemrograman Mobile  ·  Undiksha",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 239.0,
+    "x": 20.0,
+    "y": 180.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 126.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 232.0
+  },
+  {
+    "characters": "Moch Rafael Firzallah",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "Moch Rafael Firzallah",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 168.0,
+    "x": 36.0,
+    "y": 249.0
+  },
+  {
+    "characters": "2415051083  ·  01–03, 15",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "2415051083  ·  01–03, 15",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 164.0,
+    "x": 36.0,
+    "y": 281.0
+  },
+  {
+    "characters": "Akun, aktivitas dan serah terima",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Akun, aktivitas dan serah terima",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 212.0,
+    "x": 36.0,
+    "y": 316.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 126.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 374.0
+  },
+  {
+    "characters": "I Putu Agus Martha Jaya",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "I Putu Agus Martha Jaya",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 190.0,
+    "x": 36.0,
+    "y": 391.0
+  },
+  {
+    "characters": "2415051097  ·  04–06, 13",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "2415051097  ·  04–06, 13",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 167.0,
+    "x": 36.0,
+    "y": 423.0
+  },
+  {
+    "characters": "Laporan, draf dan penerimaan",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Laporan, draf dan penerimaan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 200.0,
+    "x": 36.0,
+    "y": 458.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 126.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 516.0
+  },
+  {
+    "characters": "Putu Evan Jagadish Satriana",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "Putu Evan Jagadish Satriana",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 223.0,
+    "x": 36.0,
+    "y": 533.0
+  },
+  {
+    "characters": "2415051069  ·  07–09",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "2415051069  ·  07–09",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 144.0,
+    "x": 36.0,
+    "y": 565.0
+  },
+  {
+    "characters": "Katalog, kandidat dan integrasi",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Katalog, kandidat dan integrasi",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 205.0,
+    "x": 36.0,
+    "y": 600.0
+  },
+  {
+    "cornerRadius": 21.0,
+    "fills": [
+      {
+        "color": "#FFFFFF",
+        "type": "solid"
+      }
+    ],
+    "height": 126.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 350.0,
+    "x": 20.0,
+    "y": 658.0
+  },
+  {
+    "characters": "I Putu Anggara Rega Daffiary",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 16.0,
+    "fontWeight": 700,
+    "height": 19.0,
+    "name": "I Putu Anggara Rega Daffiary",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 226.0,
+    "x": 36.0,
+    "y": 675.0
+  },
+  {
+    "characters": "2415051020  ·  10–12, 14",
+    "fills": [
+      {
+        "color": "#204EFF",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 600,
+    "height": 17.0,
+    "name": "2415051020  ·  10–12, 14",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 162.0,
+    "x": 36.0,
+    "y": 707.0
+  },
+  {
+    "characters": "Klaim, pengambilan dan pemeriksaan",
+    "fills": [
+      {
+        "color": "#606B83",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 14.0,
+    "fontWeight": 400,
+    "height": 17.0,
+    "name": "Klaim, pengambilan dan pemeriksaan",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 248.0,
+    "x": 36.0,
+    "y": 742.0
+  },
+  {
+    "characters": "09:41",
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "fontFamily": "Inter",
+    "fontSize": 13.0,
+    "fontWeight": 600,
+    "height": 16.0,
+    "name": "09:41",
+    "textAlign": "left",
+    "type": "TEXT",
+    "width": 35.0,
+    "x": 24.0,
+    "y": 13.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 303.0,
+    "y": 22.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 6.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 307.0,
+    "y": 20.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 8.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 311.0,
+    "y": 18.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 3.0,
+    "x": 315.0,
+    "y": 16.0
+  },
+  {
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 12.0,
+    "name": "Illustration",
+    "type": "VECTOR",
+    "width": 16.0,
+    "x": 325.0,
+    "y": 14.0
+  },
+  {
+    "cornerRadius": 3.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 10.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 20.0,
+    "x": 347.0,
+    "y": 16.0
+  },
+  {
+    "cornerRadius": 1.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 2.0,
+    "x": 368.0,
+    "y": 19.0
+  },
+  {
+    "cornerRadius": 2.0,
+    "fills": [
+      {
+        "color": "#12192E",
+        "type": "solid"
+      }
+    ],
+    "height": 4.0,
+    "name": "Surface",
+    "type": "RECTANGLE",
+    "width": 106.0,
+    "x": 142.0,
+    "y": 832.0
+  }
+]
