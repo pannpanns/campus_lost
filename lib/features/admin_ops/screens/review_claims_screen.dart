@@ -73,7 +73,10 @@ class _ReviewClaimsScreenState extends State<ReviewClaimsScreen> {
     }
     if (_syncedClaimId != item.claim.id) {
       _syncedClaimId = item.claim.id;
-      _adminNoteController.text = item.claim.adminNote ?? '';
+      // Hanya tampilkan catatan lama bila status masih `need_more_proof`;
+      // saat kembali `pending` biarkan kosong agar tidak terbawa ke catatan persetujuan.
+      _adminNoteController.text =
+          item.claim.needsMoreProof ? (item.claim.adminNote ?? '') : '';
     }
   }
 
