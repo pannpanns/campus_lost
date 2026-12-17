@@ -110,7 +110,7 @@ class CampusConstants {
     TeamMemberInfo(
       name: 'I Putu Anggara Rega Daffiary',
       nim: '2415051020',
-      githubUsername: '@TBD',
+      githubUsername: '@anggara-oss',
       screenNumbers: '10–12, 14',
       roleDescription: 'Klaim, pengambilan dan pemeriksaan',
       moduleSummary: 'Modul 4 (Layar 10–12) + Admin Layar 14',

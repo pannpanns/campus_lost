@@ -7,15 +7,16 @@ import 'core/models/user_profile.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/loading_view.dart';
 import 'core/widgets/orbit_admin_nav.dart';
-import 'core/widgets/orbit_staff_header.dart';
 import 'core/widgets/orbit_student_nav.dart';
-import 'core/widgets/status_badge.dart';
 import 'features/admin_ops/providers/handover_provider.dart';
 import 'features/admin_ops/providers/receive_items_provider.dart';
+import 'features/admin_ops/providers/review_claims_provider.dart';
 import 'features/admin_ops/repositories/handover_repository.dart';
 import 'features/admin_ops/repositories/receive_items_repository.dart';
+import 'features/admin_ops/repositories/review_claims_repository.dart';
 import 'features/admin_ops/screens/handover_screen.dart';
 import 'features/admin_ops/screens/receive_items_screen.dart';
+import 'features/admin_ops/screens/review_claims_screen.dart';
 import 'features/auth_activity/providers/activity_provider.dart';
 import 'features/auth_activity/providers/auth_provider.dart';
 import 'features/auth_activity/repositories/activity_repository.dart';
@@ -28,6 +29,11 @@ import 'features/catalog_match/repositories/catalog_repository.dart';
 import 'features/catalog_match/screens/candidate_matches_screen.dart';
 import 'features/catalog_match/screens/catalog_screen.dart';
 import 'features/catalog_match/screens/item_detail_screen.dart';
+import 'features/claim_pickup/providers/claim_provider.dart';
+import 'features/claim_pickup/repositories/claim_repository.dart';
+import 'features/claim_pickup/screens/claim_detail_screen.dart';
+import 'features/claim_pickup/screens/my_pickup_screen.dart';
+import 'features/claim_pickup/screens/submit_claim_screen.dart';
 import 'features/report_draft/providers/draft_provider.dart';
 import 'features/report_draft/providers/report_provider.dart';
 import 'features/report_draft/repositories/draft_repository.dart';
@@ -42,8 +48,10 @@ class CampusLostApp extends StatelessWidget {
     this.authRepository,
     this.activityRepository,
     this.catalogRepository,
+    this.claimRepository,
     this.handoverRepository,
     this.receiveItemsRepository,
+    this.reviewClaimsRepository,
     this.reportRepository,
     this.draftRepository,
   });
@@ -52,8 +60,10 @@ class CampusLostApp extends StatelessWidget {
   final AuthRepository? authRepository;
   final ActivityRepository? activityRepository;
   final CatalogRepository? catalogRepository;
+  final ClaimRepository? claimRepository;
   final HandoverRepository? handoverRepository;
   final ReceiveItemsRepository? receiveItemsRepository;
+  final ReviewClaimsRepository? reviewClaimsRepository;
   final ReportRepository? reportRepository;
   final DraftRepository? draftRepository;
 
@@ -62,9 +72,12 @@ class CampusLostApp extends StatelessWidget {
     final authRepo = authRepository ?? const SupabaseAuthRepository();
     final actRepo = activityRepository ?? const SupabaseActivityRepository();
     final catRepo = catalogRepository ?? const SupabaseCatalogRepository();
+    final clRepo = claimRepository ?? const SupabaseClaimRepository();
     final handRepo = handoverRepository ?? const SupabaseHandoverRepository();
     final receiveRepo =
         receiveItemsRepository ?? const SupabaseReceiveItemsRepository();
+    final reviewRepo =
+        reviewClaimsRepository ?? const SupabaseReviewClaimsRepository();
     final repRepo = reportRepository ?? const SupabaseReportRepository();
     final drRepo = draftRepository ?? const SupabaseDraftRepository();
 
@@ -82,11 +95,17 @@ class CampusLostApp extends StatelessWidget {
         ChangeNotifierProvider<MatchProvider>(
           create: (_) => MatchProvider(repository: catRepo),
         ),
+        ChangeNotifierProvider<ClaimProvider>(
+          create: (_) => ClaimProvider(repository: clRepo),
+        ),
         ChangeNotifierProvider<HandoverProvider>(
           create: (_) => HandoverProvider(repository: handRepo),
         ),
         ChangeNotifierProvider<ReceiveItemsProvider>(
           create: (_) => ReceiveItemsProvider(repository: receiveRepo),
+        ),
+        ChangeNotifierProvider<ReviewClaimsProvider>(
+          create: (_) => ReviewClaimsProvider(repository: reviewRepo),
         ),
         ChangeNotifierProvider<ReportProvider>(
           create: (_) => ReportProvider(repository: repRepo),
@@ -184,6 +203,8 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
             isPreviewMode: widget.isPreviewMode,
             onOpenLocalDrafts: _openLocalDrafts,
             onOpenCandidates: (item) => _openCandidates(item.report),
+            onOpenClaimDetail: _openClaimDetail,
+            onOpenPickup: _openPickup,
             onLogout: widget.isPreviewMode
                 ? widget.onExitPreview
                 : () => context.read<AuthProvider>().logout(),
@@ -207,23 +228,127 @@ class _StudentRoleShellState extends State<StudentRoleShell> {
         builder: (_) => CandidateMatchesScreen(
           userId: widget.profile.id,
           initialLostReport: lostReport,
-          onSelectCandidate: _openItemDetail,
+          onSelectCandidate: (candidate) => _openItemDetail(
+            candidate,
+            initialLostReportId: lostReport.id,
+          ),
           onCreateLostReport: _openReportLost,
         ),
       ),
     );
   }
 
-  void _openItemDetail(ReportModel item) {
+  void _openItemDetail(ReportModel item, {String? initialLostReportId}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ItemDetailScreen(
           reportId: item.id,
           currentUserId: widget.profile.id,
           initialItem: item,
+          onClaimTap: (foundItem) => _openSubmitClaim(
+            foundItem,
+            initialLostReportId: initialLostReportId,
+          ),
         ),
       ),
     );
+  }
+
+  void _openSubmitClaim(ReportModel foundItem, {String? initialLostReportId}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SubmitClaimScreen(
+          foundItem: foundItem,
+          claimantId: widget.profile.id,
+          initialLostReportId: initialLostReportId,
+          onViewActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openClaimDetail(ActivityClaimItem item) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ClaimDetailScreen(
+          claimId: item.claim.id,
+          claimantId: widget.profile.id,
+          initialDetail: ClaimDetailData(
+            claim: item.claim,
+            itemTitle: item.itemTitle,
+            itemCategory: item.itemCategory,
+            itemAreaName: '-',
+            itemPublicPhotoUrl: item.itemPhotoUrl,
+          ),
+          onViewActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+          onOpenPickup: (detail) {
+            _openPickupByData(
+              claimId: detail.claim.id,
+              initialPickup: PickupInfoData(
+                claim: detail.claim,
+                itemTitle: detail.itemTitle,
+                itemCategory: detail.itemCategory,
+                itemAreaName: detail.itemAreaName,
+                itemEventDate: detail.itemEventDate,
+                itemPublicPhotoUrl: detail.itemPublicPhotoUrl,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    if (mounted) {
+      context.read<ActivityProvider>().loadActivities(widget.profile.id);
+    }
+  }
+
+  Future<void> _openPickup(ActivityClaimItem item) async {
+    await _openPickupByData(
+      claimId: item.claim.id,
+      initialPickup: PickupInfoData(
+        claim: item.claim,
+        itemTitle: item.itemTitle,
+        itemCategory: item.itemCategory,
+        itemAreaName: '-',
+        itemPublicPhotoUrl: item.itemPhotoUrl,
+      ),
+    );
+  }
+
+  Future<void> _openPickupByData({
+    required String claimId,
+    PickupInfoData? initialPickup,
+  }) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MyPickupScreen(
+          claimId: claimId,
+          initialPickup: initialPickup,
+          onBackToActivity: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 2);
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+          onBackToCatalog: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            setState(() => _currentIndex = 0);
+            context.read<CatalogProvider>().loadCatalog();
+            context.read<ActivityProvider>().loadActivities(widget.profile.id);
+          },
+        ),
+      ),
+    );
+    if (mounted) {
+      context.read<ActivityProvider>().loadActivities(widget.profile.id);
+    }
   }
 
   void _openReportLost() {
@@ -400,12 +525,9 @@ class _AdminRoleShellState extends State<AdminRoleShell> {
             isPreviewMode: widget.isPreviewMode,
             onLogout: logoutCallback,
           ),
-          _buildAdminPlaceholder(
-            title: 'Pemeriksaan klaim',
-            heading: 'Antrean Pemeriksaan Klaim',
-            description:
-                'Layar 14 (Pemeriksaan Klaim & Perbandingan Ciri Rahasia) '
-                'dikerjakan pada T14.',
+          ReviewClaimsScreen(
+            adminProfile: widget.profile,
+            isPreviewMode: widget.isPreviewMode,
             onLogout: logoutCallback,
           ),
           HandoverScreen(
@@ -422,57 +544,6 @@ class _AdminRoleShellState extends State<AdminRoleShell> {
             _currentIndex = index;
           });
         },
-      ),
-    );
-  }
-
-  Widget _buildAdminPlaceholder({
-    required String title,
-    required String heading,
-    required String description,
-    required VoidCallback onLogout,
-  }) {
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.only(bottom: 96),
-        children: <Widget>[
-          OrbitStaffHeader(
-            title: title,
-            onProfileTap: onLogout,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    const StatusBadge(status: 'received'),
-                    const SizedBox(height: 12),
-                    Text(
-                      heading,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      description,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppTheme.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

@@ -13,7 +13,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 | 1 | `2415051069` — Putu Evan Jagadish Satriana | `@pannpanns` | `T01`–`T03` (Akun & Aktivitas) + `T15` (Admin: Serah Terima) | `lib/features/auth_activity/`, `lib/features/admin_ops/screens/handover_screen.dart` |
 | 2 | `2415051097` — I Putu Agus Martha Jaya | `@agusmarthajaya-lab` | `T04`–`T06` (Laporan & Draf SQLite) + `T13` (Admin: Penerimaan Barang) | `lib/features/report_draft/`, `lib/features/admin_ops/screens/receive_items_screen.dart` |
 | 3 | `2415051083` — Moch Rafael Firzallah | `@rafaelfirzallah-30` | `T07`–`T09` (Katalog & Pencocokan) + Koordinator `T16` | `lib/features/catalog_match/`, `test/` |
-| 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@TBD` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
+| 4 | `2415051020` — I Putu Anggara Rega Daffiary | `@anggara-oss` | `T10`–`T12` (Klaim & Pengambilan) + `T14` (Admin: Pemeriksaan Klaim) | `lib/features/claim_pickup/`, `lib/features/admin_ops/screens/review_claims_screen.dart` |
 
 ---
 
@@ -75,13 +75,13 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ### Modul 4 — Klaim & Pengambilan Mahasiswa (`lib/features/claim_pickup/`)
 **PIC:** I Putu Anggara Rega Daffiary (`2415051020`)
 
-- [ ] **T10 — Layar 10: Ajukan Klaim**
+- [x] **T10 — Layar 10: Ajukan Klaim**
   * **Target:** `claim_repository.dart`, `claim_provider.dart`, `submit_claim_screen.dart`
   * **Kriteria Uji:** Mengisi ciri khusus, opsional menautkan `lost_report_id` (hanya menawarkan laporan kehilangan `open` milik pengaju sendiri — diverifikasi RLS), opsional unggah bukti foto ke `private-evidence/claims/<claimant_id>/`; menolak spasi kosong; memblokir klaim ganda pada barang yang sama.
-- [ ] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**
+- [x] **T11 — Layar 11: Detail & Tindak Lanjut Klaim**
   * **Target:** `claim_detail_screen.dart`, panggil RPC `submit_additional_claim_proof`
   * **Kriteria Uji:** Menampilkan jawaban/bukti awal (read-only), status klaim, & catatan/alasan admin; jika status `need_more_proof`, pengguna hanya dapat **menambahkan** catatan/foto bukti susulan lewat RPC `submit_additional_claim_proof` tanpa mengubah bukti awal lalu status kembali `pending`; jika `rejected` tetap menampilkan alasan admin dan tanpa tombol klaim ulang.
-- [ ] **T12 — Layar 12: Pengambilan Saya**
+- [x] **T12 — Layar 12: Pengambilan Saya**
   * **Target:** `my_pickup_screen.dart`
   * **Kriteria Uji:** Saat klaim `approved`, tampilkan lokasi pos, jam layanan, dan `pickup_code` unik; setelah serah terima (`completed`), tampilkan bukti serah terima (nama penerima, petugas, dan waktu pengambilan).
 
@@ -94,7 +94,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
   * **PIC:** I Putu Agus Martha Jaya (`2415051097`)
   * **Target:** `receive_items_screen.dart` + method penerimaan fisik & moderasi di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan antrean temuan `pending_pos` dan `received`, ciri rahasia, dan foto asli penemu (via *signed URL* dari `private-evidence`); admin dapat mencatat barang fisik diterima terlebih dahulu (`pending_pos` → `received`), lalu menyunting deskripsi publik, menyembunyikan foto penemu, atau menyalin/mengunggah foto aman pilihan admin ke `public-item-photos` sebelum menerbitkan (`published`) atau menolak (`rejected`).
-- [ ] **T14 — Layar 14: Pemeriksaan Klaim (Admin)**
+- [x] **T14 — Layar 14: Pemeriksaan Klaim (Admin)**
   * **PIC:** I Putu Anggara Rega Daffiary (`2415051020`)
   * **Target:** `review_claims_screen.dart` + method review klaim di `admin_ops_provider.dart` & `admin_ops_repository.dart`
   * **Kriteria Uji:** Menampilkan perbandingan jawaban awal + bukti susulan + foto bukti privat (*signed URL* dari `private-evidence`) vs ciri rahasia penemu; admin dapat memanggil RPC `approve_claim_exclusively` (menghasilkan `pickup_code` & menolak klaim lain), meminta bukti tambahan **maks. 1 kali** lewat RPC `request_more_claim_proof`, atau menolak dengan alasan.
