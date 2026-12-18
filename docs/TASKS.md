@@ -20,7 +20,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ## Daftar Task Ber-ID (`T00` – `T16`)
 
 ### Fondasi Bersama
-- [ ] **T00 — Setup Proyek Flutter, `lib/core/`, Supabase Schema & Uji Akses 2 Bucket Storage**
+- [x] **T00 — Setup Proyek Flutter, `lib/core/`, Supabase Schema & Uji Akses 2 Bucket Storage**
   * **PIC:** Bersama (dipimpin Ketua)
   * **Target:** `pubspec.yaml`, `lib/main.dart`, `lib/app.dart`, `lib/core/**`, eksekusi `docs/supabase_schema.sql` (5 tabel, RLS, 5 RPC, dan 2 bucket Storage aktif: `public-item-photos` & `private-evidence`), seed 1 akun `admin`.
   * **Kriteria Uji:** Aplikasi berjalan dengan `--dart-define` tanpa secret hardcode; 5 tabel, 5 RPC, dan RLS aktif di Supabase; **teruji akses kedua bucket Storage** (mahasiswa tidak bisa membaca file di `private-evidence` milik akun lain, admin & pemilik bisa lewat *signed URL*, sedangkan `public-item-photos` dapat dibaca publik); widget `LoadingView`, `EmptyStateView`, `ErrorRetryView` siap dipakai.
@@ -106,7 +106,7 @@ Setiap anggota mengerjakan task sesuai ID pada tabel di bawah ini menggunakan br
 ---
 
 ### Integrasi, Pengujian & Rilis
-- [ ] **T16 — Pengujian Gabungan, Worksheet Form 1–6 & Rilis APK**
+- [x] **T16 — Pengujian Gabungan, Worksheet Form 1–6 & Rilis APK**
   * **PIC:** Koordinator: Moch Rafael Firzallah (`2415051083`), bersama seluruh anggota
   * **Target:** `test/**` (unit test *Fake Repository*), `flutter analyze`, uji manual di HP nyata (**4 akun uji** untuk skenario klaim ganda — A pemilik, B penemu, C pengaju lain, Admin — serta 2 temuan berkategori sama beda area/tanggal untuk demo Layar 09), build `app-release.apk` di GitHub Releases, video demo 5–6 menit (3 akun utama), dan PDF Worksheet Form 1–6 sebelum **19 Desember 2026**.
   * **Kriteria Uji:** `flutter analyze` bersih (0 error), seluruh automated test lulus, 4 skenario uji utama & demo 3 akun berjalan mulus di APK rilis.
